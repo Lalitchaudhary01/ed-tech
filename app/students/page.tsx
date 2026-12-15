@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
-import StepForm from "@/components/StepForm";
-import Faq from "@/components/Faq";
+import StepForm from "@/components/forms/StepForm";
+import Faq from "@/components/ui/Faq";
 import { SectionHead } from "@/components/ui";
 import { disciplines } from "@/lib/data/categories";
 import { faqByTopics } from "@/lib/data/content";
 import { studentForm } from "@/lib/forms";
+import { faqPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Student career counselling and admission guidance",
@@ -39,8 +39,13 @@ const journey = [
 ];
 
 export default function Students() {
+  const faqItems = faqByTopics(["Course selection", "University selection", "Eligibility", "Admission assistance", "Counselling fees", "Guarantees"]);
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(faqItems)) }}
+      />
       <section className="border-b border-line bg-mist">
         <div className="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-12">
           <div className="lg:col-span-8">
@@ -114,7 +119,7 @@ export default function Students() {
       <section className="wrap grid gap-10 pt-20 md:pt-28 lg:grid-cols-12 lg:gap-16">
         <h2 className="max-w-[12ch] text-[28px] font-semibold leading-[1.15] md:text-[36px] lg:col-span-4">Student and parent questions</h2>
         <div className="lg:col-span-8">
-          <Faq items={faqByTopics(["Course selection", "University selection", "Eligibility", "Admission assistance", "Counselling fees", "Guarantees"])} />
+          <Faq items={faqItems} />
         </div>
       </section>
 

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { articles, getArticle } from "@/lib/data/content";
-import EnquiryButton from "@/components/EnquiryButton";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import EnquiryButton from "@/components/forms/EnquiryButton";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => articles.map((a) => ({ slug: a.slug }));
@@ -19,6 +20,18 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
   if (!a) notFound();
   return (
     <article className="wrap py-14 md:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            articleJsonLd(a),
+            breadcrumbJsonLd([
+              { name: "Resources", path: "/resources" },
+              { name: a.title, path: `/resources/${a.slug}` },
+            ]),
+          ]),
+        }}
+      />
       <Link href="/resources" className="text-sm font-medium text-emerald-deep hover:text-navy">All resources</Link>
       <p className="mt-6 text-sm text-slate">{a.category}, {a.minutes} min read</p>
       <h1 className="mt-2 max-w-[24ch] text-[34px] font-semibold leading-[1.1] md:text-[48px]">{a.title}</h1>

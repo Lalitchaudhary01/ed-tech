@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
-import StepForm from "@/components/StepForm";
+import StepForm from "@/components/forms/StepForm";
 import { contactForm } from "@/lib/forms";
-import { site, whatsappLink } from "@/lib/site";
+import WhatsAppLink from "@/components/privacy/WhatsAppLink";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   const rows = [
-    { icon: Phone, label: "Call", value: site.phone, href: `tel:${site.phoneHref}` },
-    { icon: MessageCircle, label: "WhatsApp", value: "Start a chat", href: whatsappLink(), ext: true },
-    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+    { icon: Phone, label: "Call", value: site.phone, href: `tel:${site.phoneHref}`, isWa: false },
+    { icon: MessageCircle, label: "WhatsApp", value: "Start a chat", href: "", isWa: true },
+    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}`, isWa: false },
   ];
   return (
     <>
@@ -29,10 +30,17 @@ export default function Contact() {
           <ul className="divide-y divide-line border-y border-line">
             {rows.map((r) => (
               <li key={r.label}>
-                <a href={r.href} {...(r.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex min-h-[72px] items-center gap-4 hover:text-emerald-deep">
-                  <r.icon size={20} className="text-emerald-deep" aria-hidden />
-                  <span><span className="block text-sm text-slate">{r.label}</span><span className="block text-[17px] font-semibold text-navy">{r.value}</span></span>
-                </a>
+                {r.isWa ? (
+                  <WhatsAppLink location="contact_page" className="flex min-h-[72px] items-center gap-4 hover:text-emerald-deep">
+                    <r.icon size={20} className="text-emerald-deep" aria-hidden="true" />
+                    <span><span className="block text-sm text-slate">{r.label}</span><span className="block text-[17px] font-semibold text-navy">{r.value}</span></span>
+                  </WhatsAppLink>
+                ) : (
+                  <a href={r.href} className="flex min-h-[72px] items-center gap-4 hover:text-emerald-deep">
+                    <r.icon size={20} className="text-emerald-deep" aria-hidden="true" />
+                    <span><span className="block text-sm text-slate">{r.label}</span><span className="block text-[17px] font-semibold text-navy">{r.value}</span></span>
+                  </a>
+                )}
               </li>
             ))}
             <li className="flex min-h-[72px] items-center gap-4">

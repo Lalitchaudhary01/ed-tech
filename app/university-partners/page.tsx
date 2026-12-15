@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import StepForm from "@/components/StepForm";
+import StepForm from "@/components/forms/StepForm";
 import { SectionHead } from "@/components/ui";
 import { institutionForm } from "@/lib/forms";
 

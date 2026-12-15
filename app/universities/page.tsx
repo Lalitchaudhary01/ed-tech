@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import UniversityExplorer from "@/components/UniversityExplorer";
+import UniversityExplorer from "@/components/directory/UniversityExplorer";
 import { DemoNotice } from "@/components/ui";
 
 export const metadata: Metadata = {

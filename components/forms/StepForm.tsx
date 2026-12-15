@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { FormDef, Field, normalizeMobile, resolveLeadType, validateField } from "@/lib/forms";
 import { LeadError, saveLead, type Lead } from "@/lib/leads";
 
@@ -21,6 +22,7 @@ export default function StepForm({
 }) {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
+  const startedRef = useRef(false);
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>(initial ?? {});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -36,6 +38,10 @@ export default function StepForm({
   const current = def.steps[step];
 
   const set = (name: string, v: string) => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent("enquiry_form_started", { form: def.submitLabel });
+    }
     setValues((s) => ({ ...s, [name]: v }));
     if (errors[name]) setErrors((e) => ({ ...e, [name]: "" }));
   };
@@ -79,6 +85,7 @@ export default function StepForm({
     try {
       const type = resolveLeadType(def, values);
       const saved = await saveLead({ type, data, consent: { marketing } });
+      trackEvent("enquiry_form_submitted", { type });
       setLead(saved);
       setStatus("success");
     } catch (err) {
@@ -91,7 +98,7 @@ export default function StepForm({
     return (
       <div role="status" className="py-4">
         <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-tint text-emerald-deep">
-          <Check size={22} aria-hidden />
+          <Check size={22} aria-hidden="true" />
         </div>
         <h3 className="text-xl font-semibold">{def.successTitle}</h3>
         <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-slate">{def.successBody}</p>
@@ -101,7 +108,7 @@ export default function StepForm({
           </p>
         )}
         <p className="mt-4 rounded-lg bg-mist px-4 py-3 text-xs leading-relaxed text-slate">
-          Prototype note: this enquiry was saved in your browser only. It has not been sent to anyone until the backend is connected.
+          Submitted via /api/leads. Configure LEAD_WEBHOOK_URL to route enquiries directly to your CRM or team inbox.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           {onDone && (
@@ -125,7 +132,7 @@ export default function StepForm({
                     i < step ? "bg-emerald text-white" : i === step ? "bg-navy text-white" : "bg-mist text-slate"
                   }`}
                 >
-                  {i < step ? <Check size={14} aria-hidden /> : i + 1}
+                  {i < step ? <Check size={14} aria-hidden="true" /> : i + 1}
                 </span>
                 <span className={`hidden text-sm sm:inline ${i === step ? "font-semibold text-navy" : "text-slate"}`}>{s.title}</span>
                 {i < def.steps.length - 1 && <span className={`h-px flex-1 ${i < step ? "bg-emerald" : "bg-line"}`} />}
@@ -147,7 +154,7 @@ export default function StepForm({
 
         {last && (
           <div className="space-y-3 sm:col-span-2">
-            <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
+            <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
               <label>Leave this empty<input name="company_site" tabIndex={-1} autoComplete="off" /></label>
             </div>
             <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-ink">
@@ -212,7 +219,7 @@ function FieldInput({ f, id, value, error, onChange, compact }: { f: Field; id: 
     <div>
       {f.type === "choice" ? (
         <fieldset aria-describedby={describedBy}>
-          <legend className="field-label">{f.label}{f.required && <span className="text-danger" aria-hidden> *</span>}</legend>
+          <legend className="field-label">{f.label}{f.required && <span className="text-danger" aria-hidden="true"> *</span>}</legend>
           <div className="flex flex-wrap gap-2" role="radiogroup">
             {f.options!.map((o, i) => (
               <label key={o} className={`chip ${value === o ? "!border-navy !bg-navy !text-white" : ""} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-emerald`}>
@@ -225,7 +232,7 @@ function FieldInput({ f, id, value, error, onChange, compact }: { f: Field; id: 
       ) : (
         <>
           <label htmlFor={id} className="field-label">
-            {f.label}{f.required && <span className="text-danger" aria-hidden> *</span>}
+            {f.label}{f.required && <span className="text-danger" aria-hidden="true"> *</span>}
           </label>
           {f.type === "select" ? (
             <div className="relative">
@@ -233,7 +240,7 @@ function FieldInput({ f, id, value, error, onChange, compact }: { f: Field; id: 
                 <option value="">Select</option>
                 {f.options!.map((o) => <option key={o}>{o}</option>)}
               </select>
-              <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate" aria-hidden />
+              <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate" aria-hidden="true" />
             </div>
           ) : f.type === "textarea" ? (
             <textarea {...common} rows={compact ? 3 : 4} onChange={(e) => onChange(e.target.value)} className="field-input py-2.5" />

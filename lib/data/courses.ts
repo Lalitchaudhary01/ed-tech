@@ -17,6 +17,9 @@ export type Course = {
   eligibility: string;
   featured?: boolean;
   fee?: { label: string; verifiedOn: string };
+  specialisations?: string[];
+  entranceExams?: string[];
+  scheduleNote?: string;
 };
 
 const U = {
@@ -148,10 +151,50 @@ const rows: Row[] = [
     "Spreadsheets, SQL and visualisation for business decision-making."],
 ];
 
+const defaultScheduleByMode: Record<Mode, string> = {
+  "On-campus": "Full-time classroom timetable; attendance and semester exams in person.",
+  Online: "Live weekend or evening classes plus recorded lectures; online or proctored exams.",
+  Distance: "Self-paced study material, assignments and periodic contact sessions.",
+  Hybrid: "Blended online coursework with scheduled campus or weekend residencies.",
+};
+
+const specialisationsBySlug: Record<string, string[]> = {
+  "mba-general-management": ["Finance", "Marketing", "Operations", "Human Resources", "Business Analytics"],
+  "executive-mba": ["General Management", "Strategy & Leadership", "Operations"],
+  "online-mba": ["Finance", "Marketing", "Human Resources", "IT Management", "Operations"],
+  "btech-computer-science": ["Artificial Intelligence", "Data Science", "Cybersecurity", "Cloud Systems"],
+  "bcom": ["Accounting & Finance", "Taxation", "Banking & Insurance"],
+  "bca": ["Software Development", "Cloud & DevOps", "Data Analytics"],
+  "mca": ["Full-Stack Engineering", "AI & Machine Learning", "Cloud Architecture"],
+};
+
+const examsBySlug: Record<string, string[]> = {
+  "mba-general-management": ["CAT", "XAT", "CMAT", "MAT (varies by institute)"],
+  "executive-mba": ["Work experience + Interview / GMAT (varies)"],
+  "btech-computer-science": ["JEE Main", "State CET (varies by institute)"],
+  "btech-mechanical": ["JEE Main", "State CET (varies by institute)"],
+  "btech-electronics": ["JEE Main", "State CET (varies by institute)"],
+  "mtech-data-science": ["GATE / Institute entrance (varies)"],
+  "ba-llb": ["CLAT", "AILET / State Law CET (varies)"],
+  "llm": ["CLAT PG / Institute entrance (varies)"],
+  "bsc-nursing": ["NEET UG / State Nursing CET (varies)"],
+};
+
 export const courses: Course[] = rows.map(
   ([slug, title, level, discipline, modes, months, unis, overview, featured, eligibility]) => ({
-    slug, title, level, discipline, modes, months, universities: unis, overview, featured,
+    slug,
+    title,
+    level,
+    discipline,
+    modes,
+    months,
+    universities: unis,
+    overview,
+    featured,
     eligibility: eligibility ?? typicalEligibility[level],
+    specialisations: specialisationsBySlug[slug],
+    entranceExams: examsBySlug[slug],
+    scheduleNote: defaultScheduleByMode[modes[0]],
   }),
 );
 
@@ -165,3 +208,19 @@ export const relatedCourses = (c: Course, n = 3) =>
     .filter((x) => x.slug !== c.slug)
     .sort((a, b) => Number(b.discipline === c.discipline) - Number(a.discipline === c.discipline) || Number(b.level === c.level) - Number(a.level === c.level))
     .slice(0, n);
+
+const careerPathsByDiscipline: Record<DisciplineSlug, string[]> = {
+  management: ["Operations & general management", "Financial & business analysis", "Marketing & brand roles", "Consulting & strategy"],
+  "engineering-technology": ["Software & systems engineering", "Product & R&D teams", "Manufacturing & operations", "Technical consulting"],
+  "medical-allied-health": ["Clinical & hospital care", "Diagnostic & laboratory roles", "Pharmaceutical operations", "Public & community health"],
+  law: ["Litigation & legal practice", "Corporate legal counsel", "Compliance & regulatory roles", "Policy & legal research"],
+  "commerce-finance": ["Accounting & audit support", "Banking & financial services", "Taxation & corporate finance", "Further professional credentials (CA/CFA/MBA)"],
+  "arts-humanities": ["Communications & editorial", "Public policy & research", "Education & social sector", "Civil services preparation"],
+  science: ["Research & laboratory roles", "Quality & analytical testing", "Data & quantitative tracks", "Higher postgraduate study"],
+  "it-computer-applications": ["Application & web development", "Cloud & infrastructure support", "Data engineering & analytics", "QA & systems administration"],
+  "design-creative-arts": ["Communication & brand design", "UX/UI & product design", "Digital media & animation", "Creative production studios"],
+  "online-distance": ["Career progression in current role", "Public/administrative preparation", "Flexible postgraduate entry", "Cross-functional upskilling"],
+  "professional-programmes": ["Role-specific skill upgrade", "Project coordination & delivery", "Digital marketing & analytics", "Team lead transition"],
+};
+
+export const getCourseCareerPaths = (c: Course): string[] => careerPathsByDiscipline[c.discipline] ?? [];

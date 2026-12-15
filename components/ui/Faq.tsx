@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import type { Faq as FaqT } from "@/lib/data/content";
+import type { Faq as FaqItem } from "@/lib/data/content";
 
-export default function Faq({ items, defaultOpen = 0 }: { items: FaqT[]; defaultOpen?: number | null }) {
+export default function Faq({ items, defaultOpen = 0 }: { items: FaqItem[]; defaultOpen?: number | null }) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
   return (
     <div className="divide-y divide-line border-y border-line">
@@ -22,7 +22,7 @@ export default function Faq({ items, defaultOpen = 0 }: { items: FaqT[]; default
                 className="flex min-h-16 w-full items-center justify-between gap-6 py-4 text-left text-[17px] font-semibold text-navy hover:text-emerald-deep"
               >
                 {f.q}
-                <Plus size={20} className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`} aria-hidden />
+                <Plus size={20} className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`} aria-hidden="true" />
               </button>
             </h3>
             <div id={`faq-${i}`} role="region" aria-labelledby={`faq-btn-${i}`} className={`grid transition-[grid-template-rows] duration-200 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>

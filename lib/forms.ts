@@ -24,9 +24,31 @@ export type FormDef = {
 };
 
 export const MOBILE_RE = /^(?:\+91|91|0)?[6-9]\d{9}$/;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const normalizeMobile = (v: string) => v.replace(/[\s\-()]/g, "");
+
+export function validateIndianMobile(raw: string): string {
+  const c = normalizeMobile(raw);
+  if (!c) return "Enter your mobile number.";
+  if (!MOBILE_RE.test(c)) return "Enter a valid 10 digit Indian mobile number.";
+  return "";
+}
+
+export function validateEmail(raw: string, requiredMessage = "Enter your email address."): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return requiredMessage;
+  if (!EMAIL_RE.test(trimmed)) return "Enter a valid email address.";
+  return "";
+}
+
+export function validateMinLength(raw: string, min: number, message: string): string {
+  return raw.trim().length < min ? message : "";
+}
+
+export function validateRequired(raw: string, message = "Choose one."): string {
+  return !raw ? message : "";
+}
 
 export function validateField(f: Field, raw: string | undefined): string | undefined {
   const v = (raw ?? "").trim();

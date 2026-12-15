@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import StepForm from "@/components/StepForm";
-import Faq from "@/components/Faq";
+import CareerFinder from "@/components/directory/CareerFinder";
+import StepForm from "@/components/forms/StepForm";
+import Faq from "@/components/ui/Faq";
 import { SectionHead } from "@/components/ui";
 import { faqByTopics } from "@/lib/data/content";
 import { quickForm } from "@/lib/forms";
+import { faqPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Career guidance: how counselling works",
@@ -32,8 +34,13 @@ const not = [
 ];
 
 export default function CareerGuidance() {
+  const faqItems = faqByTopics(["Career counselling", "Counselling fees", "University selection", "Guarantees"]);
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(faqItems)) }}
+      />
       <section className="border-b border-line bg-mist">
         <div className="wrap py-14 md:py-20">
           <h1 className="max-w-[20ch] text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] md:text-[52px]">Guidance that starts with you, not a brochure.</h1>
@@ -41,6 +48,10 @@ export default function CareerGuidance() {
             Career counselling should leave you clearer, not more confused. Here is how ours works and what you can expect.
           </p>
         </div>
+      </section>
+
+      <section className="wrap pt-16 md:pt-20" aria-label="Interactive career direction finder">
+        <CareerFinder />
       </section>
 
       <section className="wrap pt-20">
@@ -73,7 +84,7 @@ export default function CareerGuidance() {
 
       <section className="wrap grid gap-10 pt-20 md:pt-28 lg:grid-cols-12 lg:gap-16">
         <h2 className="max-w-[12ch] text-[28px] font-semibold leading-[1.15] md:text-[36px] lg:col-span-4">Common questions</h2>
-        <div className="lg:col-span-8"><Faq items={faqByTopics(["Career counselling", "Counselling fees", "University selection", "Guarantees"])} /></div>
+        <div className="lg:col-span-8"><Faq items={faqItems} /></div>
       </section>
 
       <section id="book" className="wrap scroll-mt-24 pt-20 md:pt-28">

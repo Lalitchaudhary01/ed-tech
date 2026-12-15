@@ -10,6 +10,12 @@ export type InstitutionType =
   | "Open / distance university"
   | "Online university";
 
+export type AccreditationRecord = {
+  body: string;
+  status: string;
+  verifiedOn: string;
+};
+
 export type University = {
   slug: string;
   name: string;
@@ -21,6 +27,9 @@ export type University = {
   modes: ("On-campus" | "Online" | "Distance" | "Hybrid")[];
   applicationNote: string;
   verifiedOn?: string; // date a fee or fact set was last verified
+  accreditations?: AccreditationRecord[]; // populated ONLY once verified; never invented
+  websiteUrl?: string; // populated ONLY with verified official institution domain
+  establishedYear?: number; // populated ONLY once verified
   demo: true;
 };
 

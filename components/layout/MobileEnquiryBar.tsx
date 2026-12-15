@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Phone, MessageCircle } from "lucide-react";
-import { useEnquiry } from "./EnquiryProvider";
-import { site, whatsappLink } from "@/lib/site";
+import { MessageCircle, Phone } from "lucide-react";
+import { useEnquiry } from "@/components/forms/EnquiryProvider";
+import WhatsAppLink from "@/components/privacy/WhatsAppLink";
+import { site } from "@/lib/site";
 
 /**
  * Sticky call, WhatsApp and callback bar for phones.
@@ -30,14 +31,20 @@ export default function MobileEnquiryBar() {
     } else {
       setFormInView(false);
     }
-    return () => { window.removeEventListener("scroll", onScroll); io?.disconnect(); };
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io?.disconnect();
+    };
   }, [path]);
 
   const hidden = !scrolled || formInView;
   useEffect(() => {
     document.documentElement.dataset.bar = hidden ? "off" : "on";
-    return () => { delete document.documentElement.dataset.bar; };
+    return () => {
+      delete document.documentElement.dataset.bar;
+    };
   }, [hidden]);
+
   return (
     <div
       inert={hidden}
@@ -45,12 +52,22 @@ export default function MobileEnquiryBar() {
       style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}
     >
       <div className="flex items-center gap-2.5">
-        <button type="button" onClick={() => open()} className="btn btn-primary flex-1">Talk to a Counsellor</button>
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="btn btn-secondary !px-0 w-11">
-          <MessageCircle size={20} aria-hidden />
-        </a>
-        <a href={`tel:${site.phoneHref}`} aria-label={`Call ${site.phone}`} className="btn btn-secondary !px-0 w-11">
-          <Phone size={20} aria-hidden />
+        <button type="button" onClick={() => open()} className="btn btn-primary flex-1">
+          Talk to a Counsellor
+        </button>
+        <WhatsAppLink
+          location="mobile_bar"
+          ariaLabel="Chat on WhatsApp"
+          className="btn btn-secondary !px-0 w-11"
+        >
+          <MessageCircle size={20} aria-hidden="true" />
+        </WhatsAppLink>
+        <a
+          href={`tel:${site.phoneHref}`}
+          aria-label={`Call ${site.phone}`}
+          className="btn btn-secondary !px-0 w-11"
+        >
+          <Phone size={20} aria-hidden="true" />
         </a>
       </div>
     </div>

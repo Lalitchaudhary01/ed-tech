@@ -1,6 +1,7 @@
 import Link from "next/link";
-import Logo from "./Logo";
-import { site, whatsappLink } from "@/lib/site";
+import Logo from "@/components/ui/Logo";
+import WhatsAppLink from "@/components/privacy/WhatsAppLink";
+import { site } from "@/lib/site";
 import { disciplines } from "@/lib/data/categories";
 
 const col = "text-[14.5px] text-white/75 hover:text-white";
@@ -17,7 +18,9 @@ export default function Footer() {
           {site.social.length > 0 && (
             <ul className="mt-5 flex gap-4">
               {site.social.map((s) => (
-                <li key={s.label}><a className={col} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+                <li key={s.label}>
+                  <a className={col} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+                </li>
               ))}
             </ul>
           )}
@@ -26,8 +29,14 @@ export default function Footer() {
         <nav aria-label="Quick links" className="md:col-span-2">
           <h2 className="mb-4 text-sm font-semibold text-white">Quick links</h2>
           <ul className="space-y-2.5">
-            {[["Students", "/students"], ["Working Professionals", "/working-professionals"], ["Career Guidance", "/career-guidance"],
-              ["About Us", "/about"], ["Partner With Us", "/university-partners"], ["Contact Us", "/contact"]].map(([l, h]) => (
+            {[
+              ["Students", "/students"],
+              ["Working Professionals", "/working-professionals"],
+              ["Career Guidance", "/career-guidance"],
+              ["About Us", "/about"],
+              ["Partner With Us", "/university-partners"],
+              ["Contact Us", "/contact"],
+            ].map(([l, h]) => (
               <li key={h}><Link className={col} href={h}>{l}</Link></li>
             ))}
           </ul>
@@ -50,7 +59,7 @@ export default function Footer() {
           <ul className="space-y-2.5 text-[14.5px] text-white/75">
             <li><a className={col} href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
             <li><a className={col} href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><a className={col} href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><WhatsAppLink location="footer" className={col}>WhatsApp</WhatsAppLink></li>
             <li>{site.address}</li>
             <li>{site.hours}</li>
           </ul>
@@ -60,7 +69,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="wrap py-8">
           <p className="max-w-[90ch] text-[13px] leading-relaxed text-white/60">
-            Disclaimer: We provide guidance and application support. We do not guarantee admission, employment, placements or salary increases. Admission decisions rest with each institution. Where we have a partnership with an institution, we state it on that institution's page. Information on this site is for general guidance; confirm eligibility, fees and recognition with the institution before applying. Courses and institutions shown in this prototype are demo content.
+            Disclaimer: We provide guidance and application support. We do not guarantee admission, employment, placements or salary increases. Admission decisions rest with each institution. Where we have a partnership with an institution, we state it on that institution&apos;s page. Information on this site is for general guidance; confirm eligibility, fees and recognition with the institution before applying. Courses and institutions shown in this prototype are demo content.
           </p>
           <div className="mt-6 flex flex-col gap-3 text-[13px] text-white/60 md:flex-row md:items-center md:justify-between">
             <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
