@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import StepForm from "@/components/forms/StepForm";
 import { contactForm } from "@/lib/forms";
 import WhatsAppLink from "@/components/privacy/WhatsAppLink";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function Contact() {
   const rows = [
     { icon: Phone, label: "Call", value: site.phone, href: `tel:${site.phoneHref}`, isWa: false },
-    { icon: MessageCircle, label: "WhatsApp", value: "Start a chat", href: "", isWa: true },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: "Start a chat", href: "", isWa: true },
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}`, isWa: false },
   ];
   return (
@@ -48,7 +49,11 @@ export default function Contact() {
               <span><span className="block text-sm text-slate">Office and hours</span><span className="block text-[16px] text-navy">{site.address}</span><span className="block text-sm text-slate">{site.hours}</span></span>
             </li>
           </ul>
-          <p className="mt-6 text-sm leading-relaxed text-slate">Contact details shown are placeholders until the business confirms them.</p>
+          <p className="mt-6 text-sm leading-relaxed text-slate">
+            {site.hasPlaceholderContact
+              ? "Contact details shown are placeholders until the business confirms them."
+              : `Replies within one working day · ${site.hours}`}
+          </p>
         </div>
         <div className="rounded-2xl border border-line bg-white p-6 md:p-9 lg:col-span-7">
           <h2 className="mb-6 text-xl font-semibold">Send a message</h2>

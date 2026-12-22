@@ -45,7 +45,7 @@ export default function HeroQuickSearch() {
         />
         <button
           type="submit"
-          className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-deep"
+          className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-navy px-4 text-sm font-semibold !text-white transition-colors hover:bg-navy-deep"
         >
           Search
         </button>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { site } from "@/lib/site";
 
 export function Mark({ size = 32, className }: { size?: number; className?: string }) {
@@ -19,13 +18,11 @@ export function Mark({ size = 32, className }: { size?: number; className?: stri
 
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Image
-      src={light ? "/logo-light.png" : "/logo.png"}
-      alt={`${site.name}, ${site.descriptor}`}
-      width={541}
-      height={132}
-      priority
-      className="h-9 w-auto"
-    />
+    <span className="inline-flex items-center gap-2.5">
+      <Mark size={32} className={light ? "ring-1 ring-white/20 rounded-[9px]" : undefined} />
+      <span className={`font-serif text-[23px] font-semibold leading-none tracking-[-0.02em] ${light ? "text-white" : "text-navy"}`}>
+        {site.name}
+      </span>
+    </span>
   );
 }

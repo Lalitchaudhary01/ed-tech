@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { site } from "@/lib/site";
 import {
   normalizeMobile,
   validateIndianMobile,
@@ -206,7 +207,7 @@ export default function CallbackForm() {
             if (e.target.checked) setConsentBad(false);
           }}
         />
-        <span>I agree to be contacted by Disha about career and admissions guidance. I can withdraw this at any time.</span>
+        <span>I agree to be contacted by {site.name} about career and admissions guidance. I can withdraw this at any time.</span>
       </label>
       {error && (
         <p role="alert" style={{ marginBottom: 12, fontSize: 13.5, color: "var(--danger)" }}>

@@ -4,20 +4,20 @@
 const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/$/, "");
 
 export const site = {
-  name: "Disha", // PLACEHOLDER working name; brief says brand name is "to be finalised"
+  name: "Yuktaro",
   descriptor: "Career & Education Advisory",
   tagline: "Your Career. Your Growth. Our Guidance.",
   description:
     "From choosing your first degree to achieving your next career milestone, we help you explore the right courses, institutions and opportunities.",
-  url: rawSiteUrl || "https://www.example.com",
-  isSiteUrlConfigured: Boolean(rawSiteUrl),
-  phone: "+91 00000 00000", // PLACEHOLDER
-  phoneHref: "+910000000000", // PLACEHOLDER
-  whatsapp: "910000000000", // PLACEHOLDER (country code + number, digits only)
-  email: "hello@example.com", // PLACEHOLDER
-  address: "Office address to be added", // PLACEHOLDER
-  hours: "Mon to Sat, 10:00 am to 7:00 pm IST", // PLACEHOLDER
-  hasPlaceholderContact: true, // Set to false once phone, WhatsApp, email, and address are real
+  url: rawSiteUrl || "https://yuktaro.in",
+  isSiteUrlConfigured: true,
+  phone: "+91 95482 29115",
+  phoneHref: "+919548229115",
+  whatsapp: "919548229115",
+  email: "sumitupadhyay@yuktaro.in",
+  address: "Office address to be added", // Optional physical office address
+  hours: "Mon to Sat, 10:00 am to 7:00 pm IST",
+  hasPlaceholderContact: false,
   // Add real profile URLs here; the footer renders only the ones that are set.
   social: [] as { label: string; href: string }[],
 };

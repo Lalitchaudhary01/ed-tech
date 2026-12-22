@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import EnquiryProvider from "@/components/forms/EnquiryProvider";
 import { CompareProvider } from "@/components/directory/CompareContext";
 import CompareTray from "@/components/directory/CompareTray";
+import FloatingWhatsAppChat from "@/components/layout/FloatingWhatsAppChat";
 import MobileEnquiryBar from "@/components/layout/MobileEnquiryBar";
 import ConsentBanner from "@/components/privacy/ConsentBanner";
 import { websiteJsonLd } from "@/lib/seo";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </main>
             <Footer />
             <CompareTray />
+            <FloatingWhatsAppChat />
             <MobileEnquiryBar />
             <ConsentBanner />
           </EnquiryProvider>

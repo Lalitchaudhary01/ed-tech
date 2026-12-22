@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { useEnquiry } from "@/components/forms/EnquiryProvider";
 import WhatsAppLink from "@/components/privacy/WhatsAppLink";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { site } from "@/lib/site";
 
 /**
@@ -60,7 +61,7 @@ export default function MobileEnquiryBar() {
           ariaLabel="Chat on WhatsApp"
           className="btn btn-secondary !px-0 w-11"
         >
-          <MessageCircle size={20} aria-hidden="true" />
+          <WhatsAppIcon size={20} />
         </WhatsAppLink>
         <a
           href={`tel:${site.phoneHref}`}

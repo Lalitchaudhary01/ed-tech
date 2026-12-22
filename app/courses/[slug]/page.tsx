@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { courses, getCourse, getCourseCareerPaths, relatedCourses } from "@/lib/data/courses";
+import { site } from "@/lib/site";
 import { disciplines, formatDuration } from "@/lib/data/categories";
 import { getUniversity } from "@/lib/data/universities";
 import { faqByTopics } from "@/lib/data/content";
@@ -161,7 +162,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <section aria-labelledby="careers">
             <h2 id="careers" className="text-2xl font-semibold">Career directions</h2>
             <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-slate">
-              Typical roles graduates in this discipline explore. Disha does not guarantee job placement or salary outcomes.
+              Typical roles graduates in this discipline explore. {site.name} does not guarantee job placement or salary outcomes.
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {careerPaths.map((role) => (

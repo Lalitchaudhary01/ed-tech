@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import ModalDialog from "@/components/ui/ModalDialog";
 import { trackEvent } from "@/lib/analytics";
+import { site } from "@/lib/site";
 import { PARTNER_LISTING_SAMPLES } from "@/lib/data/landing";
 import {
   normalizeMobile,
@@ -126,7 +127,7 @@ export default function PartnerBand() {
           <div>
             <h2>Run an institution? Be found by people who are comparing.</h2>
             <p className="sub">
-              Students and working professionals use Disha to shortlist programmes. Tell us about yours and we will talk through how a partnership could work.
+              Students and working professionals use {site.name} to shortlist programmes. Tell us about yours and we will talk through how a partnership could work.
             </p>
             <div className="cta">
               <button className="dbtn w2" type="button" onClick={() => setPartnerOpen(true)}>
@@ -160,7 +161,7 @@ export default function PartnerBand() {
           </button>
           <h2 id="dl-t">How listings work</h2>
           <p className="sub" style={{ marginTop: 12, fontSize: 16.5 }}>
-            Every institution on Disha appears in one of two ways. Students always see which one.
+            Every institution on {site.name} appears in one of two ways. Students always see which one.
           </p>
           <div className="lk">
             <div>
@@ -275,7 +276,7 @@ export default function PartnerBand() {
                       if (e.target.checked) setConsentBad(false);
                     }}
                   />
-                  <span>I agree to be contacted by Disha about a partnership. I can withdraw this at any time.</span>
+                  <span>I agree to be contacted by {site.name} about a partnership. I can withdraw this at any time.</span>
                 </label>
                 {error && (
                   <p role="alert" style={{ marginBottom: 12, fontSize: 13.5, color: "var(--danger)" }}>
