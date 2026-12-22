@@ -96,7 +96,9 @@ export const studentForm: FormDef = {
     ] },
     { title: "Contact", description: "How should we reach you?", fields: [
       { name: "mobile", label: "Mobile number", type: "tel", required: true, placeholder: "98765 43210", autoComplete: "tel", half: true },
-      { name: "email", label: "Email address (optional)", type: "email", placeholder: "name@example.com", autoComplete: "email", half: true },
+      { name: "email", label: "Email address", type: "email", required: true, placeholder: "name@example.com", autoComplete: "email", half: true },
+      { name: "destination", label: "Preferred study destination", type: "select", required: true,
+        options: ["India", "United Kingdom", "Canada", "Australia", "Germany", "Other / Not sure yet"] },
     ] },
   ],
 };
@@ -164,16 +166,22 @@ export const institutionForm: FormDef = {
 
 export const quickForm: FormDef = {
   leadType: "byAudience",
-  submitLabel: "Request a callback",
+  submitLabel: "Get Free Guidance",
   consentLabel: "I have read the Privacy Policy and agree to be contacted about this enquiry.",
-  successTitle: "Thank you. We will call you soon.",
-  successBody: "A counsellor will contact you. Counselling does not guarantee admission, employment or a salary increase.",
+  successTitle: "Thank you. Your guidance request is submitted.",
+  successBody: "An advisor will contact you shortly. Guidance supports informed choices and does not guarantee admission, employment or salary outcomes.",
   steps: [
-    { title: "Callback", description: "Share the basics and a counsellor will call you.", fields: [
-      { name: "fullName", label: "Full name", type: "text", required: true, autoComplete: "name" },
-      { name: "mobile", label: "Mobile number", type: "tel", required: true, placeholder: "98765 43210", autoComplete: "tel" },
-      { name: "audience", label: "I am a", type: "choice", required: true, options: ["Student", "Parent", "Working professional"] },
-      { name: "note", label: "What would you like help with? (optional)", type: "textarea", placeholder: "For example: choosing between B.Com and BBA" },
+    { title: "Personalised Guidance", description: "Share your preferences so an advisor can shortlist matching programmes.", fields: [
+      { name: "fullName", label: "Full name", type: "text", required: true, half: true, autoComplete: "name" },
+      { name: "mobile", label: "Phone number", type: "tel", required: true, half: true, placeholder: "98765 43210", autoComplete: "tel" },
+      { name: "email", label: "Email", type: "email", required: true, half: true, placeholder: "name@example.com", autoComplete: "email" },
+      { name: "qualification", label: "Current qualification", type: "select", required: true, half: true,
+        options: ["Class 10", "Class 12", "Diploma", "Graduate", "Postgraduate", "Working professional"] },
+      { name: "interest", label: "Preferred course", type: "select", required: true, half: true,
+        options: ["MBA", "BBA", "BCA", "B.Tech", "MCA", "M.Tech", "MSc", "MS", "Executive Programme", "Online Degree", "Other / Not sure yet"] },
+      { name: "destination", label: "Study destination", type: "select", required: true, half: true,
+        options: ["India", "United Kingdom", "Canada", "Australia", "Germany", "Not sure yet"] },
+      { name: "note", label: "Additional notes (optional)", type: "textarea", placeholder: "Tell us your goals, target intake or questions" },
     ] },
   ],
 };
@@ -187,9 +195,15 @@ export const contactForm: FormDef = {
   steps: [
     { title: "Message", description: "", fields: [
       { name: "fullName", label: "Full name", type: "text", required: true, half: true, autoComplete: "name" },
-      { name: "mobile", label: "Mobile number", type: "tel", required: true, half: true, autoComplete: "tel" },
-      { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
-      { name: "topic", label: "Topic", type: "select", required: true, options: ["Student guidance", "Working professional guidance", "University partnership", "Something else"] },
+      { name: "mobile", label: "Phone number", type: "tel", required: true, half: true, autoComplete: "tel" },
+      { name: "email", label: "Email", type: "email", required: true, half: true, autoComplete: "email" },
+      { name: "qualification", label: "Current qualification", type: "select", required: true, half: true,
+        options: ["Class 10", "Class 12", "Diploma", "Graduate", "Postgraduate", "Working professional", "Institution representative"] },
+      { name: "interest", label: "Preferred course", type: "select", half: true,
+        options: ["MBA", "BBA", "BCA", "B.Tech", "MCA", "M.Tech", "MSc", "MS", "Executive Programme", "Not applicable / Other"] },
+      { name: "destination", label: "Study destination", type: "select", half: true,
+        options: ["India", "United Kingdom", "Canada", "Australia", "Germany", "Not sure yet"] },
+      { name: "topic", label: "Topic", type: "select", required: true, options: ["Student guidance", "Working professional guidance", "Study abroad guidance", "University partnership", "Something else"] },
       { name: "message", label: "Message", type: "textarea", required: true },
     ] },
   ],
@@ -197,5 +211,7 @@ export const contactForm: FormDef = {
 
 export function resolveLeadType(def: FormDef, v: Record<string, string>): LeadType {
   if (def.leadType !== "byAudience") return def.leadType;
-  return v.audience === "Working professional" ? "professional" : v.audience ? "student" : "general";
+  return v.qualification === "Working professional" || v.audience === "Working professional"
+    ? "professional"
+    : "student";
 }

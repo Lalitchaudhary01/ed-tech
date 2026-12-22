@@ -32,7 +32,7 @@ export function searchSite(rawQuery: string, limit = 5): SearchResults {
 
   const matchedUniversities = universities
     .filter((u) => {
-      const hay = `${u.name} ${u.city} ${u.state} ${u.type} ${u.modes.join(" ")} ${u.overview}`.toLowerCase();
+      const hay = `${u.name} ${u.city} ${u.state} ${u.country} ${u.type} ${u.modes.join(" ")} ${u.overview}`.toLowerCase();
       return matchesAll(hay);
     })
     .slice(0, limit);

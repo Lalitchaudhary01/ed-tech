@@ -24,7 +24,7 @@ export default function CompareTray() {
     <div
       role="region"
       aria-label="Comparison tray"
-      className="fixed bottom-36 right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-xl border border-navy/20 bg-navy-deep px-3.5 py-2.5 text-white shadow-[0_16px_40px_-12px_rgba(15,42,67,0.45)] sm:gap-3 sm:px-4 sm:py-3 lg:bottom-22 lg:right-6"
+      className="fixed bottom-38 right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-xl border border-navy/20 bg-navy-deep px-3.5 py-2.5 text-white shadow-[0_16px_40px_-12px_rgba(15,42,67,0.45)] sm:gap-3 sm:px-4 sm:py-3 lg:bottom-24 lg:right-6"
     >
       <Scale size={18} className="shrink-0 text-emerald" aria-hidden="true" />
       <span className="text-sm font-medium sm:hidden">{total} selected</span>

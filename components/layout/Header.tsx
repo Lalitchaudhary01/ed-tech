@@ -5,149 +5,70 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import { disciplines } from "@/lib/data/categories";
-import { nav } from "@/lib/site";
 import { useEnquiry } from "@/components/forms/EnquiryProvider";
 import SearchDialog from "@/components/directory/SearchDialog";
 
-type NavItem = { label: string; href: string; note: string };
+const COURSE_MENU_LINKS: ReadonlyArray<{ label: string; href: string; note: string }> = [
+  { label: "All Programmes", href: "/courses", note: "Search & filter all degrees" },
+  { label: "MBA Programmes", href: "/courses?q=MBA", note: "Full-time, Online & Executive MBA" },
+  { label: "BBA & Management", href: "/courses?q=BBA", note: "Undergraduate business degrees" },
+  { label: "BCA & MCA", href: "/courses?discipline=it-computer-applications", note: "Computing & software tracks" },
+  { label: "B.Tech, M.Tech & MS", href: "/courses?discipline=engineering-technology", note: "Engineering & tech degrees" },
+  { label: "Online & Distance Degrees", href: "/online-degrees", note: "UGC-DEB checks, Online MBA & MCA" },
+  { label: "Compare Options", href: "/compare", note: "Side-by-side course & college comparison" },
+];
 
 const MOBILE_LINKS: ReadonlyArray<[string, string]> = [
   ["Home", "/"],
-  ["Students", "/students"],
-  ["Working Professionals", "/working-professionals"],
   ["Explore Courses", "/courses"],
-  ["Explore Universities", "/universities"],
-  ["Compare Side by Side", "/compare"],
-  ["Career Guidance", "/career-guidance"],
+  ["Universities", "/universities"],
+  ["Study in India", "/study-in-india"],
+  ["Study Abroad", "/study-abroad"],
+  ["For Professionals", "/working-professionals"],
   ["Resources", "/resources"],
   ["About Us", "/about"],
-  ["Partner With Us", "/university-partners"],
-  ["Contact Us", "/contact"],
+  ["Compare Side by Side", "/compare"],
+  ["Partner With Us", "/partner-with-us"],
+  ["Contact", "/contact"],
 ];
-
-function Dropdown({
-  label,
-  items,
-  active,
-  showDisciplines = false,
-}: {
-  label: string;
-  items: NavItem[];
-  active: boolean;
-  showDisciplines?: boolean;
-}) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    const onDoc = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      clearTimeout(timer.current);
-      document.removeEventListener("mousedown", onDoc);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className="relative"
-      onMouseEnter={() => {
-        clearTimeout(timer.current);
-        setOpen(true);
-      }}
-      onMouseLeave={() => {
-        timer.current = setTimeout(() => setOpen(false), 120);
-      }}
-    >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="true"
-        onClick={() => setOpen((o) => !o)}
-        className={`inline-flex min-h-10 items-center gap-1 whitespace-nowrap rounded-md px-2 text-[13.5px] font-medium transition-colors hover:text-emerald-deep xl:px-2.5 xl:text-[14.5px] ${active ? "text-navy" : "text-ink/80"}`}
-      >
-        {label}
-        <ChevronDown size={14} className={`transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
-      </button>
-      {open && (
-        <div className="absolute left-0 top-full z-50 pt-2">
-          <div
-            className={`rounded-xl border border-line bg-white p-2 shadow-[0_12px_32px_-12px_rgba(23,59,91,0.25)] ${
-              showDisciplines ? "grid w-[520px] grid-cols-[1.1fr_1fr] gap-2 p-3" : "w-72"
-            }`}
-          >
-            <ul>
-              {items.map((i) => (
-                <li key={i.href}>
-                  <Link href={i.href} className="block rounded-lg px-3 py-2.5 hover:bg-mist">
-                    <span className="block text-[14.5px] font-semibold text-navy">{i.label}</span>
-                    <span className="block text-[13px] text-slate">{i.note}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {showDisciplines && (
-              <div className="border-l border-line pl-3">
-                <p className="px-2 pb-1.5 pt-1 text-xs font-semibold uppercase tracking-wider text-slate">
-                  By discipline
-                </p>
-                <ul className="space-y-0.5">
-                  {disciplines.slice(0, 6).map((d) => (
-                    <li key={d.slug}>
-                      <Link
-                        href={`/courses?discipline=${d.slug}`}
-                        className="block rounded-md px-2 py-1.5 text-[13.5px] font-medium text-ink/85 hover:bg-mist hover:text-emerald-deep"
-                      >
-                        {d.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function Header() {
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
+  const [coursesOpen, setCoursesOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const coursesRef = useRef<HTMLDivElement>(null);
+  const coursesTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const { open } = useEnquiry();
-  const is = (p: string) => pathname === p || pathname.startsWith(p + "/");
+
+  const isActive = (p: string) => (p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(`${p}/`));
 
   useEffect(() => {
     setMenu(false);
+    setCoursesOpen(false);
   }, [pathname]);
 
   useEffect(() => {
+    const onDoc = (e: MouseEvent) => {
+      if (!coursesRef.current?.contains(e.target as Node)) setCoursesOpen(false);
+    };
     const onShortcut = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
       }
+      if (e.key === "Escape") {
+        setCoursesOpen(false);
+      }
     };
+    document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onShortcut);
-    return () => document.removeEventListener("keydown", onShortcut);
+    return () => {
+      clearTimeout(coursesTimer.current);
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onShortcut);
+    };
   }, []);
 
   useEffect(() => {
@@ -167,73 +88,131 @@ export default function Header() {
     };
   }, [menu]);
 
-  const link = (href: string, label: string) => (
-    <Link
-      href={href}
-      className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-md px-2 text-[13.5px] font-medium transition-colors hover:text-emerald-deep xl:px-2.5 xl:text-[14.5px] ${is(href) ? "text-navy" : "text-ink/80"}`}
-    >
-      {label}
-    </Link>
-  );
+  const navLinkCls = (href: string) =>
+    `inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-2 text-[13px] font-medium transition-colors hover:text-emerald 2xl:px-2.5 2xl:text-[13.5px] ${
+      isActive(href) ? "bg-mist font-semibold text-navy" : "text-ink/80"
+    }`;
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-        <div className="wrap flex h-[68px] items-center justify-between gap-4">
-          <Link href="/" aria-label="Home" className="shrink-0">
+        <div className="wrap flex h-[72px] items-center justify-between gap-3">
+          <Link href="/" aria-label="Yuktaro Home" className="shrink-0">
             <Logo />
           </Link>
 
-          <nav className="hidden items-center lg:flex" aria-label="Main">
-            <Dropdown label="Students" items={nav.students} active={is("/students")} />
-            <Dropdown label="Working Professionals" items={nav.professionals} active={is("/working-professionals")} />
-            <Dropdown
-              label="Explore"
-              items={nav.explore}
-              active={is("/courses") || is("/universities") || is("/compare") || is("/resources")}
-              showDisciplines
-            />
-            {link("/career-guidance", "Career Guidance")}
-            {link("/about", "About Us")}
+          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
+            <Link href="/" className={navLinkCls("/")}>
+              Home
+            </Link>
+
+            <div
+              ref={coursesRef}
+              className="relative"
+              onMouseEnter={() => {
+                clearTimeout(coursesTimer.current);
+                setCoursesOpen(true);
+              }}
+              onMouseLeave={() => {
+                coursesTimer.current = setTimeout(() => setCoursesOpen(false), 120);
+              }}
+            >
+              <button
+                type="button"
+                aria-expanded={coursesOpen}
+                aria-haspopup="true"
+                onClick={() => setCoursesOpen((o) => !o)}
+                className={`${navLinkCls("/courses")} gap-1`}
+              >
+                Explore Courses
+                <ChevronDown size={13} className={`transition-transform ${coursesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              {coursesOpen && (
+                <div className="absolute left-0 top-full z-50 pt-2">
+                  <div className="w-72 rounded-2xl border border-line bg-white p-2 shadow-[0_18px_40px_-14px_rgba(16,28,53,0.22)]">
+                    <ul>
+                      {COURSE_MENU_LINKS.map((item) => (
+                        <li key={item.href}>
+                          <Link href={item.href} className="block rounded-xl px-3 py-2.5 hover:bg-mist">
+                            <span className="block text-[13.5px] font-semibold text-navy">{item.label}</span>
+                            <span className="block text-xs text-slate">{item.note}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Link href="/universities" className={navLinkCls("/universities")}>
+              Universities
+            </Link>
+            <Link href="/study-in-india" className={navLinkCls("/study-in-india")}>
+              Study in India
+            </Link>
+            <Link href="/study-abroad" className={navLinkCls("/study-abroad")}>
+              Study Abroad
+            </Link>
+            <Link href="/working-professionals" className={navLinkCls("/working-professionals")}>
+              For Professionals
+            </Link>
+            <Link href="/resources" className={navLinkCls("/resources")}>
+              Resources
+            </Link>
+            <Link href="/about" className={navLinkCls("/about")}>
+              About Us
+            </Link>
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden items-center gap-2 xl:flex">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search courses, universities and guides"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-mist/60 px-3 text-[13.5px] text-slate transition-colors hover:border-navy/40 hover:text-navy"
+              aria-label="Search courses, universities and guides (Cmd+K)"
+              title="Search (⌘K)"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-mist/70 px-2.5 text-xs font-medium text-slate transition-colors hover:border-navy/40 hover:text-navy"
             >
               <Search size={15} aria-hidden="true" />
-              <span className="hidden xl:inline">Search</span>
-              <kbd className="hidden rounded border border-line bg-white px-1.5 py-0.5 text-[11px] font-medium text-slate xl:inline">
+              <kbd className="rounded border border-line bg-white px-1 py-0.5 text-[10px] font-semibold text-slate">
                 ⌘K
               </kbd>
             </button>
             <Link
-              href="/university-partners"
-              className="btn btn-text mx-1 whitespace-nowrap text-[13.5px] !text-navy hover:!text-emerald-deep xl:mx-2 xl:text-[14.5px]"
+              href="/partner-with-us"
+              className="btn btn-secondary !min-h-10 !px-3.5 whitespace-nowrap !text-[13px]"
             >
               Partner With Us
             </Link>
-            <button type="button" onClick={() => open()} className="btn btn-primary whitespace-nowrap lg:px-3.5 lg:text-[14px] xl:px-5 xl:text-[15px]">
-              Talk to a Counsellor
+            <button
+              type="button"
+              onClick={() => open()}
+              className="btn btn-primary !min-h-10 !px-4 whitespace-nowrap !text-[13.5px]"
+            >
+              Get Free Guidance
             </button>
           </div>
 
-          <div className="flex items-center gap-1 lg:hidden">
+          <div className="flex items-center gap-1.5 xl:hidden">
+            <button
+              type="button"
+              onClick={() => open()}
+              className="hidden btn btn-primary !min-h-9 !px-3.5 !text-xs sm:inline-flex"
+            >
+              Get Free Guidance
+            </button>
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search"
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-navy"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-navy hover:bg-mist"
             >
               <Search size={20} aria-hidden="true" />
             </button>
             <button
               ref={menuBtnRef}
               type="button"
-              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-navy"
+              className="-mr-1 flex h-10 w-10 items-center justify-center rounded-lg text-navy hover:bg-mist"
               aria-label={menu ? "Close menu" : "Open menu"}
               aria-expanded={menu}
               aria-controls="mobile-menu"
@@ -245,27 +224,37 @@ export default function Header() {
         </div>
 
         {menu && (
-          <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-white lg:hidden">
-            <nav className="wrap py-4" aria-label="Mobile">
+          <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-white xl:hidden">
+            <nav className="wrap py-5" aria-label="Mobile">
               <ul className="divide-y divide-line">
                 {MOBILE_LINKS.map(([l, h]) => (
                   <li key={h}>
-                    <Link href={h} className="flex min-h-14 items-center justify-between text-[17px] font-medium text-navy">
+                    <Link
+                      href={h}
+                      className={`flex min-h-12 items-center justify-between text-[16px] font-medium ${
+                        isActive(h) ? "font-semibold text-emerald" : "text-navy"
+                      }`}
+                    >
                       {l}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenu(false);
-                  open();
-                }}
-                className="btn btn-primary mt-6 w-full"
-              >
-                Talk to a Counsellor
-              </button>
+              <div className="mt-6 flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenu(false);
+                    open();
+                  }}
+                  className="btn btn-primary w-full"
+                >
+                  Get Free Guidance
+                </button>
+                <Link href="/partner-with-us" className="btn btn-secondary w-full">
+                  Partner With Us
+                </Link>
+              </div>
             </nav>
           </div>
         )}

@@ -90,7 +90,7 @@ export default function CallbackForm() {
           callTime: v.time,
         },
       });
-      setLead(saved);
+      setLead(saved.lead);
       trackEvent("callback_requested", { type: a.type });
       setStatus("done");
       requestAnimationFrame(() => doneRef.current?.focus());

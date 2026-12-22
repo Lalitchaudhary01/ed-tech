@@ -43,6 +43,15 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/university-partners",
+        destination: "/partner-with-us",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

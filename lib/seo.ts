@@ -78,11 +78,12 @@ export function universityJsonLd(u: University) {
     name: u.name,
     description: u.overview,
     url: `${url}/universities/${u.slug}`,
+    ...(u.websiteUrl ? { sameAs: u.websiteUrl } : {}),
     address: {
       "@type": "PostalAddress",
       addressLocality: u.city,
       addressRegion: u.state,
-      addressCountry: "IN",
+      addressCountry: u.country,
     },
   };
 }
@@ -92,12 +93,20 @@ export function articleJsonLd(article: Article) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: article.title,
-    description: article.summary,
-    url: `${url}/resources/${article.slug}`,
+    headline: article.seoTitle || article.title,
+    description: article.metaDescription || article.summary,
+    image: `${url}${article.featuredImage.src}`,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    mainEntityOfPage: `${url}/resources/${article.slug}`,
+    author: {
+      "@type": "Organization",
+      name: article.author.name,
+    },
     publisher: {
       "@type": "Organization",
       name: site.name,
+      url,
     },
   };
 }

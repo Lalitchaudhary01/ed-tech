@@ -49,8 +49,9 @@ export default function Students() {
       <section className="border-b border-line bg-mist">
         <div className="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <h1 className="max-w-[18ch] text-[36px] font-semibold leading-[1.06] tracking-[-0.03em] md:text-[56px]">
-              Choose the right course. Find the right college. Build your future.
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-emerald">For Students</p>
+            <h1 className="max-w-[18ch] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] md:text-[50px]">
+              Choose the right course and university with clarity.
             </h1>
             <p className="mt-6 max-w-[54ch] text-[18px] leading-relaxed text-slate">
               Honest, personalised guidance for students and parents, from your first degree choice to your admission letter.

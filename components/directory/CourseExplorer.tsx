@@ -7,14 +7,70 @@ import { BookOpen, Search, SlidersHorizontal, X } from "lucide-react";
 import { courses, courseLocations } from "@/lib/data/courses";
 import { disciplines, durationBuckets, levels, modes } from "@/lib/data/categories";
 import { articles } from "@/lib/data/content";
+import { countries, universities } from "@/lib/data/universities";
 import { trackEvent } from "@/lib/analytics";
 import { CourseCard, Pagination } from "@/components/ui";
 import EnquiryButton from "@/components/forms/EnquiryButton";
 
 const PAGE_SIZE = 9;
-const FILTER_KEYS = ["level", "discipline", "mode", "duration", "location"] as const;
+const FILTER_KEYS = ["level", "discipline", "mode", "country", "specialisation", "university", "duration", "location"] as const;
 type FilterKey = (typeof FILTER_KEYS)[number];
 const ALL_LOCATIONS = Array.from(new Set(courses.flatMap(courseLocations))).sort();
+const ALL_SPECIALISATIONS = Array.from(new Set(courses.flatMap((c) => c.specialisations ?? []))).sort();
+const COURSE_COUNTRIES_BY_SLUG = new Map(
+  courses.map((c) => [
+    c.slug,
+    Array.from(
+      new Set(
+        c.universities
+          .map((uSlug) => universities.find((u) => u.slug === uSlug)?.country)
+          .filter(Boolean) as string[],
+      ),
+    ),
+  ]),
+);
+
+const COURSE_CATEGORY_TABS: ReadonlyArray<{ id: string; label: string }> = [
+  { id: "", label: "All Programmes" },
+  { id: "mba", label: "MBA" },
+  { id: "bba", label: "BBA" },
+  { id: "bca", label: "BCA" },
+  { id: "btech", label: "B.Tech" },
+  { id: "mca", label: "MCA" },
+  { id: "mtech", label: "M.Tech" },
+  { id: "msc", label: "MSc" },
+  { id: "ms", label: "MS" },
+  { id: "exec-mba", label: "Executive MBA" },
+  { id: "cert", label: "Professional Certifications" },
+];
+
+function matchesCourseCategory(c: (typeof courses)[number], categoryId: string): boolean {
+  const title = c.title.toLowerCase();
+  switch (categoryId) {
+    case "mba":
+      return title.includes("mba");
+    case "bba":
+      return title.includes("bba");
+    case "bca":
+      return title.includes("bca");
+    case "btech":
+      return title.includes("b.tech");
+    case "mca":
+      return title.includes("mca");
+    case "mtech":
+      return title.includes("m.tech");
+    case "msc":
+      return title.includes("m.sc") || title.includes("msc");
+    case "ms":
+      return title.startsWith("ms ") || title.includes(" ms ");
+    case "exec-mba":
+      return c.level === "Executive programme" || title.includes("executive");
+    case "cert":
+      return c.discipline === "professional-programmes" || c.level === "Certificate" || c.level === "Diploma";
+    default:
+      return true;
+  }
+}
 
 export default function CourseExplorer() {
   const sp = useSearchParams();
@@ -23,6 +79,7 @@ export default function CourseExplorer() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const q = sp.get("q") ?? "";
+  const category = sp.get("category") ?? "";
   const sort = sp.get("sort") ?? "relevance";
   const page = Math.max(1, Number(sp.get("page") ?? 1) || 1);
   const f = Object.fromEntries(FILTER_KEYS.map((k) => [k, sp.get(k) ?? ""])) as Record<FilterKey, string>;
@@ -77,7 +134,7 @@ export default function CourseExplorer() {
     const score = (c: (typeof courses)[number]) => {
       if (!terms.length) return c.featured ? 1 : 0;
       const title = c.title.toLowerCase();
-      const hay = `${title} ${c.overview} ${c.level} ${c.discipline.replace(/-/g, " ")} ${c.modes.join(" ")}`.toLowerCase();
+      const hay = `${title} ${c.overview} ${c.level} ${c.discipline.replace(/-/g, " ")} ${c.modes.join(" ")} ${(c.specialisations ?? []).join(" ")}`.toLowerCase();
       if (!terms.every((t) => hay.includes(t))) return -1;
       return terms.reduce((s, t) => s + (title.includes(t) ? 3 : 1), 0);
     };
@@ -86,6 +143,7 @@ export default function CourseExplorer() {
       .map((c) => ({ c, s: score(c) }))
       .filter(({ c, s }) => {
         if (s < 0) return false;
+        if (category && !matchesCourseCategory(c, category)) return false;
         if (f.level && c.level !== f.level) return false;
         if (
           f.discipline === "online-distance"
@@ -95,6 +153,9 @@ export default function CourseExplorer() {
           return false;
         }
         if (f.mode && !c.modes.includes(f.mode as never)) return false;
+        if (f.country && !(COURSE_COUNTRIES_BY_SLUG.get(c.slug) ?? []).includes(f.country)) return false;
+        if (f.specialisation && !(c.specialisations ?? []).includes(f.specialisation)) return false;
+        if (f.university && !c.universities.includes(f.university)) return false;
         if (dur && !dur.test(c.months)) return false;
         if (f.location && !courseLocations(c).includes(f.location)) return false;
         return true;
@@ -106,12 +167,12 @@ export default function CourseExplorer() {
     else filtered.sort((a, b) => b.s - a.s);
 
     return filtered.map((x) => x.c);
-  }, [q, sort, f.level, f.discipline, f.mode, f.duration, f.location]);
+  }, [q, category, sort, f.level, f.discipline, f.mode, f.country, f.specialisation, f.university, f.duration, f.location]);
 
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const cur = Math.min(page, pages);
   const shown = results.slice((cur - 1) * PAGE_SIZE, cur * PAGE_SIZE);
-  const activeCount = FILTER_KEYS.filter((k) => f[k]).length + (q ? 1 : 0);
+  const activeCount = FILTER_KEYS.filter((k) => f[k]).length + (q ? 1 : 0) + (category ? 1 : 0);
 
   const FilterGroup = ({ k, title, options }: { k: FilterKey; title: string; options: { value: string; label: string }[] }) => (
     <fieldset className="border-b border-line py-5 first:pt-0">
@@ -135,17 +196,71 @@ export default function CourseExplorer() {
 
   const filterPanel = (
     <div>
-      <FilterGroup k="level" title="Education level" options={levels.map((l) => ({ value: l, label: l }))} />
-      <FilterGroup k="discipline" title="Discipline" options={disciplines.map((d) => ({ value: d.slug, label: d.name }))} />
+      <FilterGroup k="level" title="Degree level" options={levels.map((l) => ({ value: l, label: l }))} />
       <FilterGroup k="mode" title="Study mode" options={modes.map((m) => ({ value: m, label: m }))} />
+      <FilterGroup k="country" title="Country" options={countries.map((cty) => ({ value: cty, label: cty }))} />
+      <fieldset className="border-b border-line py-5">
+        <label htmlFor="f-specialisation-select" className="mb-2 block text-sm font-semibold text-navy">
+          Specialisation
+        </label>
+        <select
+          id="f-specialisation-select"
+          value={f.specialisation}
+          onChange={(e) => update({ specialisation: e.target.value || null })}
+          className="field-input text-sm"
+        >
+          <option value="">Any specialisation</option>
+          {ALL_SPECIALISATIONS.map((spec) => (
+            <option key={spec} value={spec}>{spec}</option>
+          ))}
+        </select>
+      </fieldset>
+      <fieldset className="border-b border-line py-5">
+        <label htmlFor="f-university-select" className="mb-2 block text-sm font-semibold text-navy">
+          University
+        </label>
+        <select
+          id="f-university-select"
+          value={f.university}
+          onChange={(e) => update({ university: e.target.value || null })}
+          className="field-input text-sm"
+        >
+          <option value="">Any university</option>
+          {universities.map((u) => (
+            <option key={u.slug} value={u.slug}>{u.name}</option>
+          ))}
+        </select>
+      </fieldset>
+      <FilterGroup k="discipline" title="Discipline" options={disciplines.map((d) => ({ value: d.slug, label: d.name }))} />
       <FilterGroup k="duration" title="Duration" options={durationBuckets.map((d) => ({ value: d.id, label: d.label }))} />
-      <FilterGroup k="location" title="Location" options={ALL_LOCATIONS.map((l) => ({ value: l, label: l }))} />
-      <p className="pt-4 text-xs leading-relaxed text-slate">A fee filter will appear once enough verified fee data is available.</p>
+      <FilterGroup k="location" title="State / City" options={ALL_LOCATIONS.map((l) => ({ value: l, label: l }))} />
+      <p className="pt-4 text-xs leading-relaxed text-slate">A fee filter will appear once verified fee data is published.</p>
     </div>
   );
 
   return (
     <div className="wrap py-10 md:py-14">
+      <div className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0" role="tablist" aria-label="Course categories">
+        {COURSE_CATEGORY_TABS.map((tab) => {
+          const isCurrent = category === tab.id;
+          return (
+            <button
+              key={tab.label}
+              type="button"
+              role="tab"
+              aria-selected={isCurrent}
+              onClick={() => update({ category: tab.id || null })}
+              className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors ${
+                isCurrent
+                  ? "border-navy bg-navy text-white"
+                  : "border-line bg-white text-ink hover:border-navy hover:text-navy"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative flex-1">
           <label htmlFor="course-search" className="sr-only">Search courses</label>
@@ -211,7 +326,9 @@ export default function CourseExplorer() {
                   ? disciplines.find((d) => d.slug === f[k])?.name
                   : k === "duration"
                     ? durationBuckets.find((d) => d.id === f[k])?.label
-                    : f[k]}
+                    : k === "university"
+                      ? universities.find((u) => u.slug === f[k])?.name
+                      : f[k]}
                 <X size={14} aria-label="Remove filter" />
               </button>
             ))}

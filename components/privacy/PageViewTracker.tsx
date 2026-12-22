@@ -8,7 +8,7 @@ export default function PageViewTracker({
   slug,
   title,
 }: {
-  event: Extract<AnalyticsEventName, "course_detail_view" | "university_detail_view">;
+  event: Extract<AnalyticsEventName, "course_detail_view" | "university_detail_view" | "resource_article_view">;
   slug: string;
   title: string;
 }) {

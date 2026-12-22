@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/geist";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -22,13 +21,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
 };
 
-export const viewport: Viewport = { themeColor: "#173B5B", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#101C35", width: "device-width", initialScale: 1 };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
-  description: "Career and admissions guidance for students, parents and working professionals across India.",
+  description: site.description,
   url: site.url,
 };
 

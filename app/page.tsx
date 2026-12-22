@@ -1,63 +1,45 @@
 import type { Metadata } from "next";
-import CallbackSection from "@/components/landing/CallbackSection";
-import CommitmentsSection from "@/components/landing/CommitmentsSection";
-import CounsellorSection from "@/components/landing/CounsellorSection";
-import ExploreLinksSection from "@/components/landing/ExploreLinksSection";
-import FeaturedCoursesSection from "@/components/landing/FeaturedCoursesSection";
-import FormatComparisonSection from "@/components/landing/FormatComparisonSection";
-import HelpLedgerSection from "@/components/landing/HelpLedgerSection";
-import HeroSection from "@/components/landing/HeroSection";
-import HowItWorksFunnel from "@/components/landing/HowItWorksFunnel";
-import LandingFaqSection from "@/components/landing/LandingFaqSection";
-import { MotionProvider } from "@/components/landing/MotionContext";
-import PartnerBand from "@/components/landing/PartnerBand";
-import PersonaSplitSection from "@/components/landing/PersonaSplitSection";
-import ProgrammeModesBand from "@/components/landing/ProgrammeModesBand";
-import UniversityDiscoverySection from "@/components/landing/UniversityDiscoverySection";
-import { LANDING_FAQS } from "@/lib/data/landing";
+import CourseDiscoverySection from "@/components/home/CourseDiscoverySection";
+import DestinationSection from "@/components/home/DestinationSection";
+import FeaturedUniversitiesSection from "@/components/home/FeaturedUniversitiesSection";
+import FinalCtaSection from "@/components/home/FinalCtaSection";
+import HeroSection from "@/components/home/HeroSection";
+import HomeFaqSection, { HOME_FAQS } from "@/components/home/HomeFaqSection";
+import HowItWorksSection from "@/components/home/HowItWorksSection";
+import PartnerB2BSection from "@/components/home/PartnerB2BSection";
+import ProfessionalsSection from "@/components/home/ProfessionalsSection";
+import StudyAbroadShowcaseSection from "@/components/home/StudyAbroadShowcaseSection";
+import WhyYuktaroSection from "@/components/home/WhyYuktaroSection";
 import { faqPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import "./landing.css";
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name} | Career guidance and university admissions in India` },
+  title: { absolute: `${site.name} | ${site.tagline}` },
   description:
-    "Honest, personalised guidance for students, parents and working professionals, from your first choice of course to your admission letter.",
+    "Discover courses, compare universities and receive personalised admission guidance for India and international education opportunities.",
+  alternates: { canonical: "/" },
 };
 
-const landingFaqSchema = faqPageJsonLd(
-  LANDING_FAQS.map((f) => ({ q: f.question, a: f.answer })),
-);
+const homeFaqSchema = faqPageJsonLd(HOME_FAQS);
 
 export default function Home() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(landingFaqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
       />
-      <MotionProvider>
-        <div className="dl">
-          <HeroSection />
-          <ProgrammeModesBand />
-        </div>
-        <PersonaSplitSection />
-        <FeaturedCoursesSection />
-        <UniversityDiscoverySection />
-        <div className="dl">
-          <CounsellorSection />
-          <HowItWorksFunnel />
-        </div>
-        <FormatComparisonSection />
-        <div className="dl">
-          <HelpLedgerSection />
-          <CommitmentsSection />
-          <PartnerBand />
-          <LandingFaqSection />
-          <CallbackSection />
-          <ExploreLinksSection />
-        </div>
-      </MotionProvider>
+      <HeroSection />
+      <DestinationSection />
+      <CourseDiscoverySection />
+      <FeaturedUniversitiesSection />
+      <WhyYuktaroSection />
+      <HowItWorksSection />
+      <ProfessionalsSection />
+      <StudyAbroadShowcaseSection />
+      <PartnerB2BSection />
+      <HomeFaqSection />
+      <FinalCtaSection />
     </>
   );
 }

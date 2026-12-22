@@ -4,9 +4,30 @@ import { courses } from "@/lib/data/courses";
 import { universities } from "@/lib/data/universities";
 import { articles } from "@/lib/data/content";
 
+import { seoPages } from "@/lib/data/seo-pages";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
-  const statics = ["", "/students", "/working-professionals", "/career-guidance", "/courses", "/universities", "/compare", "/university-partners", "/about", "/contact", "/resources", "/privacy-policy", "/terms", "/disclaimer"];
+  const statics = [
+    "",
+    "/courses",
+    "/universities",
+    "/study-in-india",
+    "/study-abroad",
+    "/online-degrees",
+    ...Object.keys(seoPages).map((slug) => `/${slug}`),
+    "/working-professionals",
+    "/students",
+    "/career-guidance",
+    "/compare",
+    "/partner-with-us",
+    "/resources",
+    "/about",
+    "/contact",
+    "/privacy-policy",
+    "/terms",
+    "/disclaimer",
+  ];
   return [
     ...statics.map((p) => ({ url: `${base}${p}` })),
     ...courses.map((c) => ({ url: `${base}/courses/${c.slug}` })),

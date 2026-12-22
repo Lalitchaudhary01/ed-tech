@@ -1,12 +1,12 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import CompareView from "@/components/directory/CompareView";
 import { DemoNotice } from "@/components/ui";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Compare courses and universities",
-  description:
-    "Compare programmes and institutions side by side on eligibility, study mode, duration, verified fees, and partnership status.",
+  title: "Compare courses & universities",
+  description: `Compare programmes and institutions side by side on eligibility, study mode, duration, verified fees, and partnership status on ${site.name}.`,
   alternates: { canonical: "/compare" },
 };
 

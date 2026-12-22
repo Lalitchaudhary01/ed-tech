@@ -13,6 +13,7 @@ import Faq from "@/components/ui/Faq";
 import PageViewTracker from "@/components/privacy/PageViewTracker";
 import CompareToggleButton from "@/components/directory/CompareToggleButton";
 import EnquiryButton from "@/components/forms/EnquiryButton";
+import WhatsAppEnquiryButton from "@/components/forms/WhatsAppEnquiryButton";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => courses.map((c) => ({ slug: c.slug }));
@@ -38,11 +39,12 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (!c) notFound();
   const unis = c.universities.map(getUniversity).filter(Boolean) as NonNullable<ReturnType<typeof getUniversity>>[];
   const disc = disciplines.find((d) => d.slug === c.discipline)!;
+  const countriesLabel = Array.from(new Set(unis.map((u) => u.country))).join(", ") || "India";
   const facts: [string, string][] = [
     ["Level", c.level],
     ["Duration", formatDuration(c.months)],
     ["Study mode", c.modes.join(", ")],
-    ["Discipline", disc.name],
+    ["Country availability", countriesLabel],
   ];
 
   const careerPaths = getCourseCareerPaths(c);
@@ -78,6 +80,21 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </div>
           <h1 className="mt-4 max-w-[24ch] text-[32px] font-semibold leading-[1.1] md:text-[46px]">{c.title}</h1>
           <p className="mt-4 max-w-[62ch] text-[18px] leading-relaxed text-slate">{c.overview}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <WhatsAppEnquiryButton
+              kind="course"
+              courseName={c.title}
+              country={countriesLabel}
+              studyMode={c.modes.join(", ")}
+              location="course_hero"
+              className="btn bg-[#128C7E] text-white hover:bg-[#0f766a]"
+            >
+              Enquire on WhatsApp
+            </WhatsAppEnquiryButton>
+            <EnquiryButton className="btn btn-primary" note={`Interested in ${c.title}`}>
+              Request Guidance Call
+            </EnquiryButton>
+          </div>
         </div>
       </section>
 
@@ -95,7 +112,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </dl>
             <div className="prose-copy mt-6">
               <p>
-                {c.overview} Exact curriculum, specialisations and assessment differ by institution, so a counsellor will help you compare the syllabus of each shortlisted option.
+                Within <strong>{disc.name}</strong>, {c.title} spans {formatDuration(c.months)} in{" "}
+                {c.modes.join(" / ").toLowerCase()} delivery across {countriesLabel}. Syllabi, core electives and assessment weights vary by institution, so advisors review programme handbooks directly with shortlisted applicants.
               </p>
               {c.scheduleNote && <p><strong>Format &amp; schedule:</strong> {c.scheduleNote}</p>}
             </div>
@@ -210,6 +228,16 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <h2 className="text-lg font-semibold">Request counselling</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-slate">Talk to a counsellor about {c.title} and whether it fits your goals.</p>
               <div className="mt-5 space-y-2.5">
+                <WhatsAppEnquiryButton
+                  kind="course"
+                  courseName={c.title}
+                  country={countriesLabel}
+                  studyMode={c.modes.join(", ")}
+                  location="course_sidebar"
+                  className="btn w-full bg-[#128C7E] text-white hover:bg-[#0f766a]"
+                >
+                  Enquire on WhatsApp
+                </WhatsAppEnquiryButton>
                 <EnquiryButton className="btn btn-primary w-full" note={`Interested in ${c.title}`}>
                   Request Counselling
                 </EnquiryButton>

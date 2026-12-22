@@ -110,7 +110,7 @@ export default function PartnerBand() {
           ...(v.msg.trim() ? { message: v.msg.trim() } : {}),
         },
       });
-      setLead(saved);
+      setLead(saved.lead);
       trackEvent("enquiry_form_submitted", { type: "institution" });
       setStatus("done");
       requestAnimationFrame(() => doneRef.current?.focus());

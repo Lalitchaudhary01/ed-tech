@@ -45,9 +45,9 @@ export default function EnquiryProvider({ children }: { children: React.ReactNod
           <div className="max-h-[90vh] overflow-y-auto p-6 sm:p-8">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <h2 id="enquiry-title" className="text-xl font-semibold">Talk to a counsellor</h2>
+                <h2 id="enquiry-title" className="text-xl font-bold">Get personalised guidance</h2>
                 <p className="mt-1 text-sm text-slate">
-                  We will call you back. Prefer to chat?{" "}
+                  Share your study goals and our advisor will reach out. Prefer chat?{" "}
                   <WhatsAppLink location="enquiry_modal" className="font-medium text-emerald-deep underline underline-offset-2">
                     WhatsApp us
                   </WhatsAppLink>{" "}

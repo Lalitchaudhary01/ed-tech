@@ -64,11 +64,17 @@ export class LeadError extends Error {
   }
 }
 
+export type LeadSaveResult = {
+  lead: Lead;
+  persisted: boolean;
+  storage: "supabase" | "webhook" | "none";
+};
+
 export async function saveLead(input: {
   type: LeadType;
   data: Record<string, string>;
   consent: { marketing: boolean };
-}): Promise<Lead> {
+}): Promise<LeadSaveResult> {
   const attr = readAttribution();
   const source = {
     page: window.location.pathname,
@@ -101,6 +107,8 @@ export async function saveLead(input: {
 
   const body = (await res.json().catch(() => ({}))) as {
     lead?: Lead;
+    persisted?: boolean;
+    storage?: "supabase" | "webhook" | "none";
     error?: string;
     existingId?: string;
   };
@@ -129,12 +137,18 @@ export async function saveLead(input: {
     );
   }
 
-  try {
-    const existing = getLeads();
-    localStorage.setItem(KEY, JSON.stringify([body.lead, ...existing].slice(0, 20)));
-  } catch {
-    /* local history cache is best effort */
+  if (body.persisted) {
+    try {
+      const existing = getLeads();
+      localStorage.setItem(KEY, JSON.stringify([body.lead, ...existing].slice(0, 20)));
+    } catch {
+      /* local history cache is best effort */
+    }
   }
 
-  return body.lead;
+  return {
+    lead: body.lead,
+    persisted: Boolean(body.persisted),
+    storage: body.storage ?? "none",
+  };
 }

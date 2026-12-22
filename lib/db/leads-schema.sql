@@ -11,6 +11,7 @@ create table if not exists public.leads (
   email text,
   course_interest text,
   university_interest text,
+  study_destination text,
   current_qualification text,
   message text,
   consent_privacy boolean not null default true,

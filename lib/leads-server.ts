@@ -16,6 +16,7 @@ export interface NormalizedLeadRow {
   email: string | null;
   course_interest: string | null;
   university_interest: string | null;
+  study_destination: string | null;
   current_qualification: string | null;
   message: string | null;
   consent_privacy: boolean;
@@ -36,6 +37,7 @@ export function normalizeLeadForStorage(lead: Lead): NormalizedLeadRow {
   const courseInterest =
     d.interest || d.programme || d.programmes || d.note || d.topic || null;
   const universityInterest = d.institution || null;
+  const studyDestination = d.destination || null;
   const currentQualification = d.qualification || d.stage || d.experience || null;
   const message = d.message || d.note || null;
 
@@ -48,6 +50,7 @@ export function normalizeLeadForStorage(lead: Lead): NormalizedLeadRow {
     email: d.email || null,
     course_interest: courseInterest,
     university_interest: universityInterest,
+    study_destination: studyDestination,
     current_qualification: currentQualification,
     message,
     consent_privacy: lead.consent.privacyAcknowledged,

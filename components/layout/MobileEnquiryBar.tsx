@@ -54,7 +54,7 @@ export default function MobileEnquiryBar() {
     >
       <div className="flex items-center gap-2.5">
         <button type="button" onClick={() => open()} className="btn btn-primary flex-1">
-          Talk to a Counsellor
+          Get Free Guidance
         </button>
         <WhatsAppLink
           location="mobile_bar"

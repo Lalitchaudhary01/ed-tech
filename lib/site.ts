@@ -5,24 +5,76 @@ const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/$/
 
 export const site = {
   name: "Yuktaro",
-  descriptor: "Career & Education Advisory",
-  tagline: "Your Career. Your Growth. Our Guidance.",
+  descriptor: "Find Your Path. Choose Your Future.",
+  tagline: "Find Your Path. Choose Your Future.",
   description:
-    "From choosing your first degree to achieving your next career milestone, we help you explore the right courses, institutions and opportunities.",
-  url: rawSiteUrl || "https://yuktaro.in",
+    "A trusted education platform helping students and professionals discover courses, compare universities and make informed admission decisions in India and abroad.",
+  url: rawSiteUrl || "https://www.yuktaro.in",
   isSiteUrlConfigured: true,
   phone: "+91 95482 29115",
   phoneHref: "+919548229115",
   whatsapp: "919548229115",
   email: "sumitupadhyay@yuktaro.in",
-  address: "Office address to be added", // Optional physical office address
+  address: "Office address to be published once confirmed",
   hours: "Mon to Sat, 10:00 am to 7:00 pm IST",
   hasPlaceholderContact: false,
-  // Add real profile URLs here; the footer renders only the ones that are set.
+  // Add verified profile URLs here; the footer renders only profiles that exist.
   social: [] as { label: string; href: string }[],
 };
 
-export const whatsappLink = (text = "Hi, I would like career guidance.") =>
+export const GENERAL_WHATSAPP_MESSAGE = `Hello Yuktaro Team,
+
+I would like to explore education opportunities and receive personalised admission guidance.
+
+Please contact me.
+
+Thank you.`;
+
+export function buildUniversityWhatsAppMessage({
+  universityName,
+  country,
+  courseName = "Open / Guidance needed",
+}: {
+  universityName: string;
+  country: string;
+  courseName?: string;
+}) {
+  return `Hello Yuktaro Team,
+
+I am interested in admission guidance.
+
+University: ${universityName}
+Country: ${country}
+Preferred Course: ${courseName}
+
+Please share the admission process, eligibility and fee details.
+
+Thank you.`;
+}
+
+export function buildCourseWhatsAppMessage({
+  courseName,
+  country = "India / Open",
+  studyMode = "Flexible",
+}: {
+  courseName: string;
+  country?: string;
+  studyMode?: string;
+}) {
+  return `Hello Yuktaro Team,
+
+I am interested in the following programme:
+
+Course: ${courseName}
+Preferred Destination: ${country}
+Study Mode: ${studyMode}
+
+Please help me with suitable university options and admission guidance.
+
+Thank you.`;
+}
+
+export const whatsappLink = (text = GENERAL_WHATSAPP_MESSAGE) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = {

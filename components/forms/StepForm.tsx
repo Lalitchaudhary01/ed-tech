@@ -5,7 +5,8 @@ import { useId, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { FormDef, Field, normalizeMobile, resolveLeadType, validateField } from "@/lib/forms";
-import { LeadError, saveLead, type Lead } from "@/lib/leads";
+import { LeadError, saveLead, type LeadSaveResult } from "@/lib/leads";
+import { site, whatsappLink } from "@/lib/site";
 
 type Values = Record<string, string>;
 
@@ -31,7 +32,7 @@ export default function StepForm({
   const [consentError, setConsentError] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [formError, setFormError] = useState("");
-  const [lead, setLead] = useState<Lead | null>(null);
+  const [saveResult, setSaveResult] = useState<LeadSaveResult | null>(null);
 
   const last = step === def.steps.length - 1;
   const multi = def.steps.length > 1;
@@ -86,7 +87,7 @@ export default function StepForm({
       const type = resolveLeadType(def, values);
       const saved = await saveLead({ type, data, consent: { marketing } });
       trackEvent("enquiry_form_submitted", { type });
-      setLead(saved);
+      setSaveResult(saved);
       setStatus("success");
     } catch (err) {
       setFormError(err instanceof LeadError ? err.message : "Something went wrong. Please try again.");
@@ -95,21 +96,51 @@ export default function StepForm({
   }
 
   if (status === "success") {
+    const isPersisted = Boolean(saveResult?.persisted);
+    const waText = `Hi ${site.name}, I submitted an enquiry (${values.fullName || ""}${values.interest ? ` · ${values.interest}` : ""}${values.destination ? ` · ${values.destination}` : ""}).`;
     return (
       <div role="status" className="py-4">
-        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-tint text-emerald-deep">
+        <div
+          className={`mb-4 flex h-11 w-11 items-center justify-center rounded-full ${
+            isPersisted ? "bg-emerald-tint text-emerald-deep" : "bg-gold-tint text-[var(--color-amber-ink)]"
+          }`}
+        >
           <Check size={22} aria-hidden="true" />
         </div>
-        <h3 className="text-xl font-semibold">{def.successTitle}</h3>
-        <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-slate">{def.successBody}</p>
-        {lead && (
-          <p className="mt-4 text-sm text-slate">
-            Your reference: <span className="font-semibold text-ink">{lead.id}</span>
-          </p>
+        {isPersisted ? (
+          <>
+            <h3 className="text-xl font-bold text-navy">{def.successTitle}</h3>
+            <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-slate">{def.successBody}</p>
+            {saveResult?.lead && (
+              <p className="mt-4 text-sm text-slate">
+                Your reference: <span className="font-semibold text-ink">{saveResult.lead.id}</span>
+              </p>
+            )}
+          </>
+        ) : (
+          <>
+            <h3 className="text-xl font-bold text-navy">Validated — direct advisor channel ready</h3>
+            <p className="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-slate">
+              Your details were checked by our server, but permanent database or CRM storage is not yet enabled in this environment, so this submission was not stored on a remote CRM.
+            </p>
+            <div className="mt-4 rounded-xl border border-gold/40 bg-gold-tint p-4 text-sm text-ink">
+              To reach an advisor right away, send your enquiry directly on WhatsApp ({site.phone}) or email{" "}
+              <a href={`mailto:${site.email}`} className="font-semibold text-navy underline">
+                {site.email}
+              </a>.
+            </div>
+            <div className="mt-4">
+              <a
+                href={whatsappLink(waText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                Send details via WhatsApp
+              </a>
+            </div>
+          </>
         )}
-        <p className="mt-4 rounded-lg bg-mist px-4 py-3 text-xs leading-relaxed text-slate">
-          Submitted via /api/leads. Configure LEAD_WEBHOOK_URL to route enquiries directly to your CRM or team inbox.
-        </p>
         <div className="mt-5 flex flex-wrap gap-3">
           {onDone && (
             <button type="button" onClick={onDone} className="btn btn-primary">Close</button>

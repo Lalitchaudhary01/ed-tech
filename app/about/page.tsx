@@ -1,60 +1,92 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Mail, Phone } from "lucide-react";
 import { PageHero, SectionHead } from "@/components/ui";
+import WhatsAppLink from "@/components/privacy/WhatsAppLink";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About us",
-  description: "Who we are, how we give advice, and how we handle relationships with institutions.",
+  title: "About Us",
+  description:
+    "Yuktaro's mission, vision and commitment to transparent course discovery, university comparison and honest admission guidance.",
   alternates: { canonical: "/about" },
 };
 
-const commitments = [
-  ["Suitability first", "We recommend what fits your eligibility, goals and budget. Where we have a partnership with an institution, we say so."],
-  ["Plain information", "We show eligibility, duration, mode and verified fees. If we cannot verify it, we leave it out."],
-  ["No guarantees", "We never promise admission, placements, jobs or salary outcomes."],
-  ["Your data, your call", "We ask for consent on every form, collect only what we need, and do not sell personal information."],
-];
+const COMMITMENTS = [
+  ["Suitability first", "We recommend programmes matched to eligibility, career goals and budget. Where we hold an institutional partnership, we disclose it openly."],
+  ["Verified facts only", "We display eligibility, duration and learning modes clearly, and publish fees, accreditations or rankings only once verified and date-stamped."],
+  ["No false promises", "We never guarantee university admission, student visas, job placements or salary increases."],
+  ["Consent & privacy respected", "Every enquiry collects explicit contact consent, tracks only essential details and respects your privacy preferences."],
+] as const;
 
-export default function About() {
+export default function AboutPage() {
   return (
     <>
-      <PageHero title="Guidance you can check, from people who explain their reasoning." intro={`${site.name} helps students, parents and working professionals make education and career decisions, and helps institutions reach students who are a good fit.`} />
+      <PageHero
+        eyebrow="About Yuktaro"
+        title="Transparent university discovery and guidance you can verify."
+        intro={`${site.name} (${site.tagline}) helps students and working professionals explore courses, compare universities in India and abroad, and navigate admissions with clarity.`}
+      />
 
-      <section className="wrap grid gap-10 pt-20 lg:grid-cols-12 lg:gap-16">
-        <h2 className="max-w-[12ch] text-[28px] font-semibold leading-[1.15] md:text-[36px] lg:col-span-4">What we believe</h2>
-        <div className="prose-copy lg:col-span-8">
-          <p>Choosing a course is one of the larger financial and personal decisions a family makes, and most people make it with incomplete information. Brochures sell. Search results rank. Neither explains whether a path is realistic for you.</p>
-          <p>Our job is to slow the decision down and make it clearer: what you are eligible for, what it really costs, how it is delivered, and what the trade-offs are. We work with institutions because students need a route to apply, and because institutions want students who are a good match. Both can be true while the student's interest comes first.</p>
+      <section className="wrap grid gap-6 pt-16 md:grid-cols-2">
+        <article className="rounded-2xl border border-line bg-white p-7 md:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald">Our Mission</p>
+          <h2 className="mt-2 text-2xl font-bold text-navy">Replace guesswork with clear comparisons</h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-slate">
+            Choosing a degree or international campus is one of the largest educational and financial commitments a family makes. Our mission is to bring verified facts, eligibility clarity and personalised admission support into one straightforward platform.
+          </p>
+        </article>
+        <article className="rounded-2xl border border-line bg-mist/70 p-7 md:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald">Our Vision</p>
+          <h2 className="mt-2 text-2xl font-bold text-navy">A trusted education partner across India and abroad</h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-slate">
+            To build a long-term education discovery platform where learners make informed decisions on suitability, and universities meet applicants who genuinely belong in their programmes.
+          </p>
+        </article>
+      </section>
+
+      <section className="wrap pt-16 md:pt-22">
+        <SectionHead eyebrow="Standards" title="How Yuktaro operates" />
+        <div className="grid gap-5 md:grid-cols-2">
+          {COMMITMENTS.map(([t, d]) => (
+            <div key={t} className="rounded-2xl border border-line bg-white p-7">
+              <h3 className="text-[19px] font-bold text-navy">{t}</h3>
+              <p className="mt-2 text-[15.5px] leading-relaxed text-slate">{d}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="wrap pt-20 md:pt-28">
-        <SectionHead title="Our commitments" />
-        <ul className="grid border-l border-t border-line md:grid-cols-2">
-          {commitments.map(([t, d]) => (
-            <li key={t} className="border-b border-r border-line p-7">
-              <h3 className="text-[19px] font-semibold">{t}</h3>
-              <p className="mt-2 text-[16px] leading-relaxed text-slate">{d}</p>
-            </li>
-          ))}
-        </ul>
+      <section className="wrap pt-16 md:pt-22">
+        <SectionHead
+          eyebrow="Team"
+          title="Advisory team & leadership"
+          intro="Verified team bios, advisor credentials and leadership profiles will be published here once finalised."
+        />
+        <div className="rounded-2xl border border-dashed border-slate/40 bg-mist/40 p-7 text-[15px] text-slate">
+          Verified advisor profiles pending publication — Yuktaro does not display unverified or fictional counsellor profiles.
+        </div>
       </section>
 
-      <section className="wrap pt-20 md:pt-28">
-        <SectionHead title="Counsellors" intro="Counsellor profiles will be added here, with qualifications and areas of focus, once the team is confirmed." />
-        <div className="rounded-xl border border-dashed border-slate/40 p-8 text-[15px] text-slate">Placeholder: team profiles to be provided by the business.</div>
-      </section>
-
-      <section className="wrap pt-20 md:pt-28">
-        <div className="flex flex-col gap-5 rounded-2xl bg-mist p-8 md:flex-row md:items-center md:justify-between md:p-10">
+      <section className="wrap pt-16 md:pt-22">
+        <div className="flex flex-col gap-6 rounded-3xl bg-navy p-8 text-white md:flex-row md:items-center md:justify-between md:p-11">
           <div>
-            <h2 className="text-[24px] font-semibold md:text-[28px]">Ready to talk it through?</h2>
-            <p className="mt-2 text-slate">Speak with a counsellor, or read how we work with institutions.</p>
+            <h2 className="text-[26px] font-bold !text-white md:text-[32px]">Connect with {site.name}</h2>
+            <div className="mt-3 flex flex-wrap gap-5 text-sm text-white/80">
+              <a href={`tel:${site.phoneHref}`} className="inline-flex items-center gap-1.5 hover:text-gold">
+                <Phone size={15} aria-hidden="true" /> {site.phone}
+              </a>
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-1.5 hover:text-gold">
+                <Mail size={15} aria-hidden="true" /> {site.email}
+              </a>
+              <WhatsAppLink location="about_page" className="inline-flex items-center gap-1.5 font-semibold text-gold hover:underline">
+                WhatsApp Advisor
+              </WhatsAppLink>
+            </div>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-primary">Contact us</Link>
-            <Link href="/university-partners" className="btn btn-secondary">Partner with us</Link>
+            <Link href="/contact" className="btn btn-gold">Contact Us</Link>
+            <Link href="/partner-with-us" className="btn btn-outlineDark">Partner With Us</Link>
           </div>
         </div>
       </section>
