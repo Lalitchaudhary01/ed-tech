@@ -48,10 +48,10 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "940px" }}>
           <div style={{ fontSize: "56px", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.025em" }}>
-            Find the Right University. Build the Future You Want.
+            Discover the Right University for Your Future.
           </div>
           <div style={{ fontSize: "24px", color: "#cbd5e1", lineHeight: 1.45 }}>
-            Discover courses, compare universities and receive personalised admission guidance for India and international education.
+            Explore Indian universities, colleges and courses. Compare your options and receive honest admission guidance.
           </div>
         </div>
 
@@ -66,7 +66,7 @@ export default function OpenGraphImage() {
             color: "#94a3b8",
           }}
         >
-          <span>India &amp; Study Abroad · Course Discovery · Transparent Comparisons</span>
+          <span>Indian Universities &amp; Colleges · Course Discovery · Transparent Comparisons</span>
           <span style={{ color: "#E6B86A", fontWeight: 600 }}>yuktaro.in</span>
         </div>
       </div>

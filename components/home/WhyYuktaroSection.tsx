@@ -22,9 +22,9 @@ const PILLARS = [
   },
   {
     icon: Globe2,
-    title: "India and International Opportunities",
+    title: "All-India Coverage",
     description:
-      "Discover full-time Indian campuses, UGC-aligned online degrees and international study routes across one platform.",
+      "Discover full-time Indian campuses, AICTE-listed technical colleges and UGC-entitled online degrees across every state.",
   },
 ] as const;
 

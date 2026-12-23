@@ -21,7 +21,7 @@ const SERVICES = [
   ["Executive Programmes", "Blended and weekend executive MBA or leadership diplomas for experienced managers.", "/courses?level=Executive%20programme"],
   ["Professional Certifications", "Focused 6–12 month credentials in analytics, project management and digital skills.", "/courses?discipline=professional-programmes"],
   ["Career Development & Switching", "Identify transferable experience and practical education bridges without starting over.", "/resources/career-switch-without-starting-over"],
-  ["Higher Education Abroad", "Explore executive, MS and global MBA study routes with transparent eligibility checks.", "/study-abroad"],
+  ["UGC-Entitled Online Universities", "Compare Indian online degree providers with transparent statutory disclosures.", "/online-universities-in-india"],
 ] as const;
 
 const JOURNEY = [

@@ -5,17 +5,17 @@ import { DemoNotice, SectionHead, UniversityCard } from "@/components/ui";
 
 const FEATURED_SAMPLE = [
   universities.find((u) => u.slug === "university-of-delhi") ?? universities[0],
+  universities.find((u) => u.slug === "iit-delhi") ?? universities[0],
   universities.find((u) => u.slug === "amity-university-online") ?? universities[0],
-  universities.find((u) => u.slug === "university-of-manchester") ?? universities[0],
 ].filter(Boolean);
 
 const CATEGORY_LINKS = [
-  { label: "All Universities", href: "/universities" },
-  { label: "Universities in India", href: "/universities?category=india" },
-  { label: "International Universities", href: "/universities?category=international" },
-  { label: "Online Universities", href: "/universities?category=online" },
-  { label: "Undergraduate", href: "/universities?category=undergraduate" },
-  { label: "Postgraduate", href: "/universities?category=postgraduate" },
+  { label: "All Indian Universities", href: "/universities" },
+  { label: "Central Universities", href: "/universities?category=Central+Universities" },
+  { label: "State Universities", href: "/universities?category=State+Universities" },
+  { label: "Private Universities", href: "/universities?category=Private+Universities" },
+  { label: "Deemed Universities", href: "/universities?category=Deemed+Universities" },
+  { label: "Online Universities", href: "/online-universities-in-india" },
 ] as const;
 
 export default function FeaturedUniversitiesSection() {
@@ -23,9 +23,9 @@ export default function FeaturedUniversitiesSection() {
     <section className="py-16 md:py-22" aria-labelledby="featured-unis-h">
       <div className="wrap">
         <SectionHead
-          eyebrow="University Showcase"
-          title="Compare universities with transparent partner disclosure"
-          intro="Explore campus and online universities in India and abroad with degree levels, study modes, verified tuition status and direct WhatsApp guidance."
+          eyebrow="Featured Indian Universities"
+          title="Compare Indian universities with transparent verification"
+          intro="Explore verified Central, State, Deemed and UGC-DEB Online universities across India with official domains, study modes and direct WhatsApp guidance."
           action={{ label: "Explore all universities", href: "/universities" }}
         />
 

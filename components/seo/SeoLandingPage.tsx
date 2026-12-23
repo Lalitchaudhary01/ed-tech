@@ -84,7 +84,7 @@ export default function SeoLandingPage({ config }: { config: SeoLandingConfig })
               </EnquiryButton>
             </div>
             <p className={`mt-4 text-xs ${isNavy ? "text-white/60" : "text-slate"}`}>
-              Yuktaro offers transparent guidance only — never guaranteeing admission, visas or job placements.
+              Yuktaro offers transparent guidance only — never guaranteeing admission, employment or salary outcomes.
             </p>
           </div>
 
@@ -129,7 +129,7 @@ export default function SeoLandingPage({ config }: { config: SeoLandingConfig })
           <SectionHead
             eyebrow="University Discovery"
             title={config.universitySectionTitle}
-            action={{ label: "Browse full directory", href: `/universities?country=${encodeURIComponent(config.whatsappConfig.country)}` }}
+            action={{ label: "Browse full directory", href: "/universities" }}
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {matchedUniversities.map((u) => (

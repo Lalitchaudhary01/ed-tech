@@ -20,7 +20,7 @@ export default function PartnerB2BSection() {
             Let&apos;s Build Better Education Opportunities Together.
           </h2>
           <p className="mt-4 max-w-[58ch] text-[16px] leading-relaxed text-slate">
-            Yuktaro connects Indian and international universities with prospective students who match each programme&apos;s eligibility, budget and format expectations.
+            Yuktaro connects Indian universities, autonomous colleges and UGC-entitled online providers with prospective students who match each programme&apos;s eligibility and format.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/partner-with-us" className="btn btn-navy !min-h-12 !px-6">

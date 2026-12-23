@@ -7,6 +7,16 @@ import ModalDialog from "@/components/ui/ModalDialog";
 import { formatDuration } from "@/lib/data/categories";
 import { searchSite } from "@/lib/search";
 
+interface ApiInstHit {
+  id: string;
+  slug: string;
+  name: string;
+  entityKind: "university" | "college";
+  state: string;
+  district: string;
+  category: string;
+}
+
 export default function SearchDialog({
   open,
   onClose,
@@ -15,6 +25,7 @@ export default function SearchDialog({
   onClose: () => void;
 }) {
   const [query, setQuery] = useState("");
+  const [apiHits, setApiHits] = useState<ApiInstHit[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -22,12 +33,45 @@ export default function SearchDialog({
       requestAnimationFrame(() => inputRef.current?.focus());
     } else {
       setQuery("");
+      setApiHits([]);
     }
   }, [open]);
 
+  useEffect(() => {
+    const q = query.trim();
+    if (!open || q.length < 2) {
+      setApiHits([]);
+      return;
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/institutions?q=${encodeURIComponent(q)}&limit=5`, { signal: ctrl.signal });
+        if (!res.ok) return;
+        const json = (await res.json()) as { items?: ApiInstHit[] };
+        if (Array.isArray(json.items)) setApiHits(json.items);
+      } catch {
+        /* ignore aborted */
+      }
+    }, 180);
+    return () => {
+      clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [query, open]);
+
   const results = searchSite(query, 4);
+  const shownInstitutions = apiHits.length > 0 ? apiHits : results.universities.map((u) => ({
+    id: u.slug,
+    slug: u.slug,
+    name: u.name,
+    entityKind: "university" as const,
+    state: u.state,
+    district: u.city,
+    category: u.type,
+  }));
   const hasAny =
-    results.courses.length > 0 || results.universities.length > 0 || results.articles.length > 0;
+    results.courses.length > 0 || shownInstitutions.length > 0 || results.articles.length > 0;
 
   return (
     <ModalDialog
@@ -98,24 +142,24 @@ export default function SearchDialog({
                   </section>
                 )}
 
-                {results.universities.length > 0 && (
-                  <section aria-label="Universities">
+                {shownInstitutions.length > 0 && (
+                  <section aria-label="Universities and Colleges">
                     <h3 className="mb-2 flex items-center gap-1.5 px-2 text-xs font-semibold uppercase tracking-wider text-slate">
                       <Building2 size={13} aria-hidden="true" />
-                      {query.trim() ? "Universities" : "Institutions"}
+                      {query.trim() ? "Indian Universities & Colleges" : "Verified Indian Universities"}
                     </h3>
                     <ul className="space-y-1">
-                      {results.universities.map((u) => (
-                        <li key={u.slug}>
+                      {shownInstitutions.map((u) => (
+                        <li key={u.id}>
                           <Link
-                            href={`/universities/${u.slug}`}
+                            href={u.entityKind === "college" ? `/colleges/${u.slug}` : `/universities/${u.slug}`}
                             onClick={onClose}
                             className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 hover:bg-mist"
                           >
                             <span>
                               <span className="block text-[15px] font-semibold text-navy">{u.name}</span>
                               <span className="text-xs text-slate">
-                                {u.city}, {u.state} · {u.partner ? "Official Partner" : "Information listing"}
+                                {u.district}, {u.state} · {u.category}
                               </span>
                             </span>
                             <ArrowRight size={15} className="shrink-0 text-slate" aria-hidden="true" />

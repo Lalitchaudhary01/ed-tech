@@ -13,7 +13,7 @@ export default function FinalCtaSection() {
             Your Next Chapter Starts With the Right Decision.
           </h2>
           <p className="mx-auto mt-4 max-w-[54ch] text-[16.5px] leading-relaxed text-white/80">
-            Speak with a Yuktaro advisor or start a WhatsApp chat to review courses, compare universities across India and abroad, and clarify admission steps.
+            Speak with a Yuktaro advisor or start a WhatsApp chat to review Indian courses, compare universities and colleges, and clarify admission steps.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <EnquiryButton className="btn btn-gold !min-h-12 !px-7 text-[15px]">
@@ -28,7 +28,7 @@ export default function FinalCtaSection() {
             </WhatsAppEnquiryButton>
           </div>
           <p className="mt-5 text-xs text-white/60">
-            Honest guidance only. We never guarantee admissions, visas, placements or salary increases.
+            Honest guidance only. We never guarantee admissions, placements or salary increases.
           </p>
         </div>
       </div>

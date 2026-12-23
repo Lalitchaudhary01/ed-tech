@@ -7,28 +7,16 @@ import { BookOpen, Search, SlidersHorizontal, X } from "lucide-react";
 import { courses, courseLocations } from "@/lib/data/courses";
 import { disciplines, durationBuckets, levels, modes } from "@/lib/data/categories";
 import { articles } from "@/lib/data/content";
-import { countries, universities } from "@/lib/data/universities";
+import { universities } from "@/lib/data/universities";
 import { trackEvent } from "@/lib/analytics";
 import { CourseCard, Pagination } from "@/components/ui";
 import EnquiryButton from "@/components/forms/EnquiryButton";
 
 const PAGE_SIZE = 9;
-const FILTER_KEYS = ["level", "discipline", "mode", "country", "specialisation", "university", "duration", "location"] as const;
+const FILTER_KEYS = ["level", "discipline", "mode", "specialisation", "university", "duration", "location"] as const;
 type FilterKey = (typeof FILTER_KEYS)[number];
 const ALL_LOCATIONS = Array.from(new Set(courses.flatMap(courseLocations))).sort();
 const ALL_SPECIALISATIONS = Array.from(new Set(courses.flatMap((c) => c.specialisations ?? []))).sort();
-const COURSE_COUNTRIES_BY_SLUG = new Map(
-  courses.map((c) => [
-    c.slug,
-    Array.from(
-      new Set(
-        c.universities
-          .map((uSlug) => universities.find((u) => u.slug === uSlug)?.country)
-          .filter(Boolean) as string[],
-      ),
-    ),
-  ]),
-);
 
 const COURSE_CATEGORY_TABS: ReadonlyArray<{ id: string; label: string }> = [
   { id: "", label: "All Programmes" },
@@ -39,7 +27,6 @@ const COURSE_CATEGORY_TABS: ReadonlyArray<{ id: string; label: string }> = [
   { id: "mca", label: "MCA" },
   { id: "mtech", label: "M.Tech" },
   { id: "msc", label: "MSc" },
-  { id: "ms", label: "MS" },
   { id: "exec-mba", label: "Executive MBA" },
   { id: "cert", label: "Professional Certifications" },
 ];
@@ -61,8 +48,6 @@ function matchesCourseCategory(c: (typeof courses)[number], categoryId: string):
       return title.includes("m.tech");
     case "msc":
       return title.includes("m.sc") || title.includes("msc");
-    case "ms":
-      return title.startsWith("ms ") || title.includes(" ms ");
     case "exec-mba":
       return c.level === "Executive programme" || title.includes("executive");
     case "cert":
@@ -153,7 +138,6 @@ export default function CourseExplorer() {
           return false;
         }
         if (f.mode && !c.modes.includes(f.mode as never)) return false;
-        if (f.country && !(COURSE_COUNTRIES_BY_SLUG.get(c.slug) ?? []).includes(f.country)) return false;
         if (f.specialisation && !(c.specialisations ?? []).includes(f.specialisation)) return false;
         if (f.university && !c.universities.includes(f.university)) return false;
         if (dur && !dur.test(c.months)) return false;
@@ -167,7 +151,7 @@ export default function CourseExplorer() {
     else filtered.sort((a, b) => b.s - a.s);
 
     return filtered.map((x) => x.c);
-  }, [q, category, sort, f.level, f.discipline, f.mode, f.country, f.specialisation, f.university, f.duration, f.location]);
+  }, [q, category, sort, f.level, f.discipline, f.mode, f.specialisation, f.university, f.duration, f.location]);
 
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const cur = Math.min(page, pages);
@@ -198,7 +182,6 @@ export default function CourseExplorer() {
     <div>
       <FilterGroup k="level" title="Degree level" options={levels.map((l) => ({ value: l, label: l }))} />
       <FilterGroup k="mode" title="Study mode" options={modes.map((m) => ({ value: m, label: m }))} />
-      <FilterGroup k="country" title="Country" options={countries.map((cty) => ({ value: cty, label: cty }))} />
       <fieldset className="border-b border-line py-5">
         <label htmlFor="f-specialisation-select" className="mb-2 block text-sm font-semibold text-navy">
           Specialisation

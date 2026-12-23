@@ -31,11 +31,11 @@ const QUICK_PROMPTS: ReadonlyArray<{ label: string; text: string }> = [
     }),
   },
   {
-    label: "Study Abroad (UK / Canada / Germany)",
+    label: "Indian Colleges & Universities",
     text: buildCourseWhatsAppMessage({
-      courseName: "MS / Postgraduate / UG Abroad",
-      country: "United Kingdom / Canada / Australia / Germany",
-      studyMode: "On-campus",
+      courseName: "College & University Shortlisting",
+      country: "India",
+      studyMode: "On-campus / Online",
     }),
   },
 ];

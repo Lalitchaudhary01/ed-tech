@@ -19,7 +19,7 @@ export default function CoursesPage() {
           <div className="mt-6 max-w-[760px]"><DemoNotice /></div>
         </div>
       </section>
-      <Suspense fallback={<div className="wrap py-14"><div className="h-12 animate-pulse rounded-lg bg-mist" /></div>}>
+      <Suspense fallback={<div className="wrap min-h-[900px] py-14"><div className="h-12 animate-pulse rounded-lg bg-mist" /></div>}>
         <CourseExplorer />
       </Suspense>
     </>

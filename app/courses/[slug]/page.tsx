@@ -6,6 +6,7 @@ import { courses, getCourse, getCourseCareerPaths, relatedCourses } from "@/lib/
 import { site } from "@/lib/site";
 import { disciplines, formatDuration } from "@/lib/data/categories";
 import { getUniversity } from "@/lib/data/universities";
+import { getInstitutionsOfferingCourseKeywords } from "@/lib/services/institutions-store";
 import { faqByTopics } from "@/lib/data/content";
 import { breadcrumbJsonLd, courseJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { CourseCard, DemoNotice, PartnerBadge, Pill } from "@/components/ui";
@@ -39,12 +40,22 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (!c) notFound();
   const unis = c.universities.map(getUniversity).filter(Boolean) as NonNullable<ReturnType<typeof getUniversity>>[];
   const disc = disciplines.find((d) => d.slug === c.discipline)!;
-  const countriesLabel = Array.from(new Set(unis.map((u) => u.country))).join(", ") || "India";
+  const countriesLabel = "India";
+  const keywordMap: Record<string, string[]> = {
+    "management": ["management", "mba", "pgdm", "business administration"],
+    "engineering-technology": ["engineering", "technology", "mechanical", "computer science", "electronics", "civil"],
+    "it-computer-applications": ["computer applications", "mca", "bca", "cloud", "data"],
+    "design-creative-arts": ["design", "applied arts"],
+  };
+  const apiInstitutions = getInstitutionsOfferingCourseKeywords(
+    keywordMap[c.discipline] ?? [c.title.split("(")[0].trim()],
+    6,
+  );
   const facts: [string, string][] = [
     ["Level", c.level],
     ["Duration", formatDuration(c.months)],
     ["Study mode", c.modes.join(", ")],
-    ["Country availability", countriesLabel],
+    ["Location scope", "India"],
   ];
 
   const careerPaths = getCourseCareerPaths(c);
@@ -158,7 +169,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </section>
 
           <section aria-labelledby="unis">
-            <h2 id="unis" className="text-2xl font-semibold">Available at</h2>
+            <h2 id="unis" className="text-2xl font-semibold">Featured Indian Universities</h2>
             <ul className="mt-5 divide-y divide-line border-y border-line">
               {unis.map((u) => (
                 <li key={u.slug}>
@@ -175,6 +186,34 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 </li>
               ))}
             </ul>
+            {apiInstitutions.total > 0 && (
+              <div className="mt-6 rounded-2xl border border-line bg-mist/60 p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-bold text-navy">
+                    AICTE Directory Institutions Offering Related Branches ({apiInstitutions.total.toLocaleString("en-IN")})
+                  </h3>
+                  <Link href="/colleges" className="text-xs font-semibold text-emerald-deep hover:underline">
+                    Browse College Directory →
+                  </Link>
+                </div>
+                <ul className="mt-3 divide-y divide-line border-t border-line">
+                  {apiInstitutions.items.map((inst) => (
+                    <li key={inst.id}>
+                      <Link
+                        href={inst.entityKind === "college" ? `/colleges/${inst.slug}` : `/universities/${inst.slug}`}
+                        className="flex items-center justify-between gap-3 py-2.5 text-sm hover:text-emerald-deep"
+                      >
+                        <span>
+                          <span className="font-semibold text-navy">{inst.name}</span>{" "}
+                          <span className="text-xs text-slate">({inst.district}, {inst.state})</span>
+                        </span>
+                        <span className="text-xs text-slate shrink-0">Checked {inst.lastVerified}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
 
           <section aria-labelledby="careers">

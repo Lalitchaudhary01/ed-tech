@@ -8,7 +8,7 @@ export const site = {
   descriptor: "Find Your Path. Choose Your Future.",
   tagline: "Find Your Path. Choose Your Future.",
   description:
-    "A trusted education platform helping students and professionals discover courses, compare universities and make informed admission decisions in India and abroad.",
+    "Explore Indian universities, colleges and courses, compare institutions side by side and receive honest personalised admission guidance.",
   url: rawSiteUrl || "https://www.yuktaro.in",
   isSiteUrlConfigured: true,
   phone: "+91 95482 29115",
@@ -24,7 +24,7 @@ export const site = {
 
 export const GENERAL_WHATSAPP_MESSAGE = `Hello Yuktaro Team,
 
-I would like to explore education opportunities and receive personalised admission guidance.
+I would like to explore university, college and course options in India and receive personalised admission guidance.
 
 Please contact me.
 
@@ -32,29 +32,32 @@ Thank you.`;
 
 export function buildUniversityWhatsAppMessage({
   universityName,
-  country,
+  country = "India",
+  state,
   courseName = "Open / Guidance needed",
 }: {
   universityName: string;
-  country: string;
+  country?: string;
+  state?: string;
   courseName?: string;
 }) {
+  const locationLine = state ? `${state}, ${country}` : country;
   return `Hello Yuktaro Team,
 
 I am interested in admission guidance.
 
-University: ${universityName}
-Country: ${country}
+Institution: ${universityName}
+Location: ${locationLine}
 Preferred Course: ${courseName}
 
-Please share the admission process, eligibility and fee details.
+Please share the admission process, eligibility and verified fee details.
 
 Thank you.`;
 }
 
 export function buildCourseWhatsAppMessage({
   courseName,
-  country = "India / Open",
+  country = "India",
   studyMode = "Flexible",
 }: {
   courseName: string;
@@ -63,13 +66,12 @@ export function buildCourseWhatsAppMessage({
 }) {
   return `Hello Yuktaro Team,
 
-I am interested in the following programme:
+I am interested in the following programme in ${country}:
 
 Course: ${courseName}
-Preferred Destination: ${country}
 Study Mode: ${studyMode}
 
-Please help me with suitable university options and admission guidance.
+Please help me with suitable Indian universities, colleges and admission guidance.
 
 Thank you.`;
 }
@@ -89,9 +91,10 @@ export const nav = {
     { label: "Online degrees", href: "/courses?mode=Online", note: "Study around work" },
   ],
   explore: [
+    { label: "Explore universities", href: "/universities", note: "Indian university directory" },
+    { label: "Explore colleges", href: "/colleges", note: "Indian college directory" },
     { label: "Explore courses", href: "/courses", note: "Search and filter programmes" },
-    { label: "Explore universities", href: "/universities", note: "Institution directory" },
     { label: "Compare options", href: "/compare", note: "Side-by-side courses & universities" },
-    { label: "Resources & guides", href: "/resources", note: "Checklists and decision guides" },
+    { label: "Resources & guides", href: "/resources", note: "Checklists and Indian admission guides" },
   ],
 };

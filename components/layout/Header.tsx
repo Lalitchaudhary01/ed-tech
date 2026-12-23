@@ -13,17 +13,17 @@ const COURSE_MENU_LINKS: ReadonlyArray<{ label: string; href: string; note: stri
   { label: "MBA Programmes", href: "/courses?q=MBA", note: "Full-time, Online & Executive MBA" },
   { label: "BBA & Management", href: "/courses?q=BBA", note: "Undergraduate business degrees" },
   { label: "BCA & MCA", href: "/courses?discipline=it-computer-applications", note: "Computing & software tracks" },
-  { label: "B.Tech, M.Tech & MS", href: "/courses?discipline=engineering-technology", note: "Engineering & tech degrees" },
+  { label: "B.Tech & M.Tech", href: "/courses?discipline=engineering-technology", note: "Engineering & technical degrees" },
   { label: "Online & Distance Degrees", href: "/online-degrees", note: "UGC-DEB checks, Online MBA & MCA" },
-  { label: "Compare Options", href: "/compare", note: "Side-by-side course & college comparison" },
+  { label: "Compare Options", href: "/compare", note: "Side-by-side course & university comparison" },
 ];
 
 const MOBILE_LINKS: ReadonlyArray<[string, string]> = [
   ["Home", "/"],
   ["Explore Courses", "/courses"],
   ["Universities", "/universities"],
-  ["Study in India", "/study-in-india"],
-  ["Study Abroad", "/study-abroad"],
+  ["Colleges", "/colleges"],
+  ["Universities in India", "/universities-in-india"],
   ["For Professionals", "/working-professionals"],
   ["Resources", "/resources"],
   ["About Us", "/about"],
@@ -89,7 +89,7 @@ export default function Header() {
   }, [menu]);
 
   const navLinkCls = (href: string) =>
-    `inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-2 text-[13px] font-medium transition-colors hover:text-emerald 2xl:px-2.5 2xl:text-[13.5px] ${
+    `inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-1.5 text-[12.5px] font-medium transition-colors hover:text-emerald 2xl:px-2.5 2xl:text-[13.5px] ${
       isActive(href) ? "bg-mist font-semibold text-navy" : "text-ink/80"
     }`;
 
@@ -148,11 +148,11 @@ export default function Header() {
             <Link href="/universities" className={navLinkCls("/universities")}>
               Universities
             </Link>
-            <Link href="/study-in-india" className={navLinkCls("/study-in-india")}>
-              Study in India
+            <Link href="/colleges" className={navLinkCls("/colleges")}>
+              Colleges
             </Link>
-            <Link href="/study-abroad" className={navLinkCls("/study-abroad")}>
-              Study Abroad
+            <Link href="/universities-in-india" className={navLinkCls("/universities-in-india")}>
+              States
             </Link>
             <Link href="/working-professionals" className={navLinkCls("/working-professionals")}>
               For Professionals
@@ -165,29 +165,29 @@ export default function Header() {
             </Link>
           </nav>
 
-          <div className="hidden items-center gap-2 xl:flex">
+          <div className="hidden items-center gap-1.5 xl:flex 2xl:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search courses, universities and guides (Cmd+K)"
               title="Search (⌘K)"
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-mist/70 px-2.5 text-xs font-medium text-slate transition-colors hover:border-navy/40 hover:text-navy"
+              className="inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-xl border border-line bg-mist/70 text-xs font-medium text-slate transition-colors hover:border-navy/40 hover:text-navy 2xl:w-auto 2xl:px-2.5"
             >
               <Search size={15} aria-hidden="true" />
-              <kbd className="rounded border border-line bg-white px-1 py-0.5 text-[10px] font-semibold text-slate">
+              <kbd className="hidden rounded border border-line bg-white px-1 py-0.5 text-[10px] font-semibold text-slate 2xl:inline">
                 ⌘K
               </kbd>
             </button>
             <Link
               href="/partner-with-us"
-              className="btn btn-secondary !min-h-10 !px-3.5 whitespace-nowrap !text-[13px]"
+              className="btn btn-secondary !min-h-10 !px-3 whitespace-nowrap !text-[12.5px] 2xl:!px-3.5 2xl:!text-[13px]"
             >
               Partner With Us
             </Link>
             <button
               type="button"
               onClick={() => open()}
-              className="btn btn-primary !min-h-10 !px-4 whitespace-nowrap !text-[13.5px]"
+              className="btn btn-primary !min-h-10 !px-3 whitespace-nowrap !text-[12.5px] 2xl:!px-4 2xl:!text-[13.5px]"
             >
               Get Free Guidance
             </button>

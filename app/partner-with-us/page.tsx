@@ -16,7 +16,7 @@ const BENEFITS = [
   {
     icon: GraduationCap,
     title: "Qualified Student Outreach",
-    description: "Connect with prospective UG, PG, working professional and study abroad applicants aligned with your entry requirements.",
+    description: "Connect with prospective UG, PG and working professional applicants across India aligned with your entry requirements.",
   },
   {
     icon: Handshake,
@@ -56,7 +56,7 @@ export default function PartnerWithUsPage() {
             Let&apos;s Build Better Education Opportunities Together.
           </h1>
           <p className="mt-5 max-w-[60ch] text-[17.5px] leading-relaxed text-white/80">
-            Yuktaro collaborates with universities and higher education institutions in India and abroad to deliver structured outreach, student counselling and reliable enrolment coordination.
+            Yuktaro collaborates with Indian universities, autonomous colleges and UGC-entitled online institutions to deliver structured outreach, student counselling and reliable enrolment coordination.
           </p>
           <a href="#partner-enquiry" className="btn btn-gold mt-8 !min-h-12 !px-6">
             Become a University Partner

@@ -9,7 +9,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Education Resources, Guides & Admission Insights",
   description:
-    "In-depth guides for Indian students and working professionals covering university selection, Online MBA vs Regular MBA, eligibility and studying abroad.",
+    "In-depth guides for Indian students and working professionals covering university selection, Online MBA vs Regular MBA, eligibility and entrance pathways in India.",
   alternates: { canonical: "/resources" },
 };
 
@@ -31,7 +31,7 @@ export default function ResourcesPage() {
       <PageHero
         eyebrow="Resources & Guides"
         title="Practical guides for confident education decisions"
-        intro="Original reading for Indian students, parents and working professionals comparing universities, admission criteria, online degrees and study abroad."
+        intro="Original reading for Indian students, parents and working professionals comparing Indian universities, colleges, online degrees and entrance criteria."
       />
 
       <section className="wrap pt-14 md:pt-18" aria-labelledby="featured-guides-h">

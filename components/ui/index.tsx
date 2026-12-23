@@ -99,8 +99,7 @@ export function Pill({ children, tone = "neutral" }: { children: React.ReactNode
 export function CourseCard({ c }: { c: Course }) {
   const unis = c.universities.map((s) => getUniversity(s)).filter(Boolean) as University[];
   const discName = disciplines.find((d) => d.slug === c.discipline)?.name;
-  const countriesList = Array.from(new Set(unis.map((u) => u.country)));
-  const countryLabel = countriesList.length > 0 ? countriesList.join(", ") : "India / Open";
+  const countryLabel = "India";
 
   return (
     <article className="card-surface group relative flex flex-col p-5">
@@ -278,21 +277,32 @@ export function UniversityCard({ u }: { u: University }) {
 
 export function Pagination({ page, pages, hrefFor }: { page: number; pages: number; hrefFor: (p: number) => string }) {
   if (pages <= 1) return null;
-  const nums = Array.from({ length: pages }, (_, i) => i + 1);
+  const nums: Array<number | "ellipsis"> = [];
+  for (let i = 1; i <= pages; i++) {
+    if (i === 1 || i === pages || Math.abs(i - page) <= 2) {
+      nums.push(i);
+    } else if (nums[nums.length - 1] !== "ellipsis") {
+      nums.push("ellipsis");
+    }
+  }
   const cell = "flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-medium";
   return (
     <nav aria-label="Pagination" className="mt-10 flex flex-wrap items-center justify-center gap-1.5">
       {page > 1 && <Link href={hrefFor(page - 1)} className={`${cell} border border-line hover:border-navy`}>Previous</Link>}
-      {nums.map((n) => (
-        <Link
-          key={n}
-          href={hrefFor(n)}
-          aria-current={n === page ? "page" : undefined}
-          className={`${cell} ${n === page ? "bg-navy text-white" : "border border-line text-ink hover:border-navy"}`}
-        >
-          {n}
-        </Link>
-      ))}
+      {nums.map((n, idx) =>
+        n === "ellipsis" ? (
+          <span key={`e-${idx}`} className="px-2 text-sm text-slate" aria-hidden="true">…</span>
+        ) : (
+          <Link
+            key={n}
+            href={hrefFor(n)}
+            aria-current={n === page ? "page" : undefined}
+            className={`${cell} ${n === page ? "bg-navy text-white" : "border border-line text-ink hover:border-navy"}`}
+          >
+            {n}
+          </Link>
+        ),
+      )}
       {page < pages && <Link href={hrefFor(page + 1)} className={`${cell} border border-line hover:border-navy`}>Next</Link>}
     </nav>
   );

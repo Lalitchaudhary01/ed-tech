@@ -2,14 +2,36 @@
 
 import Script from "next/script";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { CONSENT_STORAGE_KEY } from "@/lib/analytics";
 
 const GA = process.env.NEXT_PUBLIC_GA_ID;
 
+function GaRouteTracker({ ready }: { ready: boolean }) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const lastTrackedRef = useRef<string>("");
+
+  useEffect(() => {
+    if (!ready || !GA || typeof window === "undefined" || typeof window.gtag !== "function") return;
+    const qs = searchParams.toString();
+    const pagePath = qs ? `${pathname}?${qs}` : pathname;
+    if (lastTrackedRef.current === pagePath) return;
+    lastTrackedRef.current = pagePath;
+    window.gtag("event", "page_view", {
+      page_path: pagePath,
+      page_title: document.title,
+    });
+  }, [ready, pathname, searchParams]);
+
+  return null;
+}
+
 // Analytics is off by default. It loads only if NEXT_PUBLIC_GA_ID is set AND the visitor accepts.
 export default function ConsentBanner() {
   const [choice, setChoice] = useState<"accepted" | "declined" | "unset" | "loading">("loading");
+  const [gaReady, setGaReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -33,9 +55,12 @@ export default function ConsentBanner() {
       {GA && choice === "accepted" && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA}`} strategy="afterInteractive" />
-          <Script id="ga" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA}',{anonymize_ip:true});`}
+          <Script id="ga" strategy="afterInteractive" onReady={() => setGaReady(true)}>
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA}',{anonymize_ip:true,send_page_view:false});`}
           </Script>
+          <Suspense fallback={null}>
+            <GaRouteTracker ready={gaReady} />
+          </Suspense>
         </>
       )}
       {choice === "unset" && GA && (

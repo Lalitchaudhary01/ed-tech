@@ -3,9 +3,9 @@ import { SectionHead } from "@/components/ui";
 const STEPS = [
   {
     step: "01",
-    title: "Discover your programme",
+    title: "Discover your course & state",
     description:
-      "Search across UG, PG, online and international courses matched to your stream, experience level and goals.",
+      "Search across UG, PG, online and diploma courses at Indian universities and colleges matched to your stream.",
   },
   {
     step: "02",

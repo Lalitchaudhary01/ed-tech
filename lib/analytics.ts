@@ -9,7 +9,6 @@ export type AnalyticsEventName =
   | "enquiry_form_started"
   | "enquiry_form_submitted"
   | "whatsapp_cta_clicked"
-  | "study_abroad_cta_clicked"
   | "resource_article_view"
   | "callback_requested";
 

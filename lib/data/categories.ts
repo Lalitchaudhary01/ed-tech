@@ -14,8 +14,25 @@ export const disciplines = [
 
 export type DisciplineSlug = (typeof disciplines)[number]["slug"];
 
-export const levels = ["Certificate", "Diploma", "Undergraduate", "Postgraduate", "Executive programme"] as const;
+export const levels = ["Certificate", "Diploma", "Undergraduate", "Postgraduate", "Executive programme", "Doctoral", "Professional"] as const;
 export type Level = (typeof levels)[number];
+
+export const courseCategories = [
+  "Engineering",
+  "Management",
+  "Computer Applications",
+  "Science",
+  "Commerce",
+  "Arts and Humanities",
+  "Law",
+  "Medical and Healthcare",
+  "Pharmacy",
+  "Education",
+  "Design",
+  "Agriculture",
+  "Diploma and Vocational",
+  "Other Professional Programmes",
+] as const;
 
 export const modes = ["On-campus", "Online", "Distance", "Hybrid"] as const;
 export type Mode = (typeof modes)[number];

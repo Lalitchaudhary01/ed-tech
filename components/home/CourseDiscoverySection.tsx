@@ -15,8 +15,8 @@ const CATEGORIES: ReadonlyArray<{ id: string; label: string; query: string }> = 
   { id: "mca", label: "MCA", query: "MCA" },
   { id: "mtech", label: "M.Tech", query: "M.Tech" },
   { id: "msc", label: "MSc", query: "M.Sc" },
-  { id: "ms", label: "MS", query: "MS " },
   { id: "exec-mba", label: "Executive MBA", query: "Executive" },
+  { id: "bcom", label: "B.Com", query: "B.Com" },
   { id: "cert", label: "Professional Certifications", query: "Certificate" },
 ];
 
@@ -39,10 +39,8 @@ export default function CourseDiscoverySection() {
             (c) =>
               selectedCat === "Certificate"
                 ? c.discipline === "professional-programmes" || c.level === "Certificate"
-                : selectedCat === "MS "
-                  ? c.title.startsWith("MS ")
-                  : c.title.toLowerCase().includes(selectedCat.toLowerCase()) ||
-                    c.level.toLowerCase().includes(selectedCat.toLowerCase()),
+                : c.title.toLowerCase().includes(selectedCat.toLowerCase()) ||
+                  c.level.toLowerCase().includes(selectedCat.toLowerCase()),
           )
           .slice(0, 3);
 
@@ -50,9 +48,9 @@ export default function CourseDiscoverySection() {
     <section className="border-y border-line bg-mist py-16 md:py-22" aria-labelledby="course-discovery-h">
       <div className="wrap">
         <SectionHead
-          eyebrow="Course Discovery"
+          eyebrow="Popular Courses"
           title="Find a Programme That Fits Your Goals"
-          intro="Search across undergraduate, postgraduate, online and international programmes or jump straight into a degree category."
+          intro="Search across undergraduate, postgraduate, online and executive programmes offered across Indian universities and colleges."
           action={{ label: "Browse all courses", href: "/courses" }}
         />
 
@@ -72,7 +70,7 @@ export default function CourseDiscoverySection() {
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search degrees, subjects or study modes (e.g. MBA, B.Tech, MS, Online MCA)..."
+              placeholder="Search degrees, subjects or study modes (e.g. MBA, B.Tech, BCA, Online MCA)..."
               className="min-h-12 w-full rounded-xl bg-transparent pl-10 pr-3 text-[15px] text-ink placeholder:text-slate/75 focus:outline-none"
             />
           </div>

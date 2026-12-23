@@ -33,22 +33,22 @@ export default function Footer() {
         <nav aria-label="Discover" className="md:col-span-2">
           <h2 className="mb-4 text-sm font-semibold !text-white">Discover</h2>
           <ul className="space-y-2.5">
+            <li><Link className={linkCls} href="/universities">Indian Universities</Link></li>
+            <li><Link className={linkCls} href="/colleges">Indian Colleges</Link></li>
             <li><Link className={linkCls} href="/courses">Explore Courses</Link></li>
-            <li><Link className={linkCls} href="/universities">Universities</Link></li>
-            <li><Link className={linkCls} href="/universities-in-india">Universities in India</Link></li>
+            <li><Link className={linkCls} href="/universities-in-india">Universities by State</Link></li>
             <li><Link className={linkCls} href="/online-degrees">Online Degrees</Link></li>
-            <li><Link className={linkCls} href="/online-mba">Online MBA</Link></li>
             <li><Link className={linkCls} href="/compare">Compare Options</Link></li>
           </ul>
         </nav>
 
-        <nav aria-label="Destinations and Guidance" className="md:col-span-3">
-          <h2 className="mb-4 text-sm font-semibold !text-white">Destinations &amp; Guides</h2>
+        <nav aria-label="Categories and Guidance" className="md:col-span-3">
+          <h2 className="mb-4 text-sm font-semibold !text-white">India Guides &amp; Info</h2>
           <ul className="space-y-2.5">
             <li><Link className={linkCls} href="/study-in-india">Study in India</Link></li>
-            <li><Link className={linkCls} href="/study-abroad">Study Abroad</Link></li>
-            <li><Link className={linkCls} href="/study-in-uk">Study in UK</Link></li>
-            <li><Link className={linkCls} href="/study-in-canada">Study in Canada</Link></li>
+            <li><Link className={linkCls} href="/government-universities-in-india">Government Universities</Link></li>
+            <li><Link className={linkCls} href="/private-universities-in-india">Private Universities</Link></li>
+            <li><Link className={linkCls} href="/online-mba">Online MBA in India</Link></li>
             <li><Link className={linkCls} href="/working-professionals">For Professionals</Link></li>
             <li><Link className={linkCls} href="/resources">Resources &amp; Blog</Link></li>
             <li><Link className={linkCls} href="/about">About Yuktaro</Link></li>
@@ -71,7 +71,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="wrap py-8">
           <p className="max-w-[92ch] text-[13px] leading-relaxed text-white/60">
-            Disclaimer: Yuktaro provides career discovery, university comparison and admission support. We do not guarantee admission, visas, employment, placements or salary increases. Admission and visa decisions rest solely with the respective institution or authority. Institution partnerships are explicitly disclosed on university profiles; all fees, approvals and rankings appear only once verified. Sample listings currently shown are development placeholders until verified institution profiles are onboarded.
+            Disclaimer: Yuktaro provides Indian education discovery, institution comparison and admission guidance. We do not guarantee admission, employment, placements or salary increases. Admission decisions rest solely with the respective institution. Institution partnerships are explicitly disclosed; third-party AICTE/API sourced records, official university portals and development placeholders are clearly distinguished.
           </p>
           <div className="mt-6 flex flex-col gap-3 text-[13px] text-white/60 md:flex-row md:items-center md:justify-between">
             <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>

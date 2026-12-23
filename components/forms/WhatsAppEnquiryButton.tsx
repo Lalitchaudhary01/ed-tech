@@ -13,6 +13,7 @@ export type WhatsAppEnquiryButtonProps = {
   kind?: "university" | "course" | "general";
   universityName?: string;
   country?: string;
+  state?: string;
   courseName?: string;
   studyMode?: string;
   message?: string;
@@ -27,6 +28,7 @@ export default function WhatsAppEnquiryButton({
   kind = "general",
   universityName,
   country,
+  state,
   courseName,
   studyMode,
   message,
@@ -42,6 +44,7 @@ export default function WhatsAppEnquiryButton({
       ? buildUniversityWhatsAppMessage({
           universityName,
           country: country ?? "India",
+          state,
           courseName,
         })
       : kind === "course" && courseName
@@ -61,9 +64,6 @@ export default function WhatsAppEnquiryButton({
       className={className}
       onClick={() => {
         trackEvent("whatsapp_cta_clicked", { location, kind });
-        if (location.includes("abroad") || location.includes("study_in_uk") || location.includes("study_in_canada") || location.includes("study_in_australia") || location.includes("study_in_germany")) {
-          trackEvent("study_abroad_cta_clicked", { location, destination: country ?? "International" });
-        }
       }}
     >
       <WhatsAppIcon size={iconSize} />

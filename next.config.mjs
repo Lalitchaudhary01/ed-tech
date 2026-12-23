@@ -41,6 +41,33 @@ const nextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        source: "/images/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        source: "/api/leads",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-store, max-age=0",
+          },
+        ],
+      },
+      {
+        source: "/api/institutions(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
     ];
   },
   async redirects() {
@@ -48,7 +75,97 @@ const nextConfig = {
       {
         source: "/university-partners",
         destination: "/partner-with-us",
-        permanent: true,
+        statusCode: 301,
+      },
+      {
+        source: "/study-abroad",
+        destination: "/universities-in-india",
+        statusCode: 301,
+      },
+      {
+        source: "/study-in-uk",
+        destination: "/universities-in-india",
+        statusCode: 301,
+      },
+      {
+        source: "/study-in-canada",
+        destination: "/universities-in-india",
+        statusCode: 301,
+      },
+      {
+        source: "/study-in-australia",
+        destination: "/universities-in-india",
+        statusCode: 301,
+      },
+      {
+        source: "/study-in-germany",
+        destination: "/universities-in-india",
+        statusCode: 301,
+      },
+      {
+        source: "/universities/university-of-manchester",
+        destination: "/universities",
+        statusCode: 301,
+      },
+      {
+        source: "/universities/university-of-toronto",
+        destination: "/universities",
+        statusCode: 301,
+      },
+      {
+        source: "/universities/university-of-melbourne",
+        destination: "/universities",
+        statusCode: 301,
+      },
+      {
+        source: "/universities/technical-university-of-munich",
+        destination: "/universities",
+        statusCode: 301,
+      },
+      {
+        source: "/universities/uk-partner-placeholder",
+        destination: "/universities",
+        statusCode: 301,
+      },
+      {
+        source: "/universities/canada-partner-placeholder",
+        destination: "/universities",
+        statusCode: 301,
+      },
+      {
+        source: "/universities/australia-partner-placeholder",
+        destination: "/universities",
+        statusCode: 301,
+      },
+      {
+        source: "/universities/germany-partner-placeholder",
+        destination: "/universities",
+        statusCode: 301,
+      },
+      {
+        source: "/courses/ms-computer-science",
+        destination: "/courses/mtech-data-science",
+        statusCode: 301,
+      },
+      {
+        source: "/resources/complete-guide-to-studying-abroad-for-indian-students",
+        destination: "/resources/how-to-choose-the-right-university-in-india",
+        statusCode: 301,
+      },
+      {
+        source: "/resources/study-in-uk-admission-process-indian-students",
+        destination: "/resources/how-to-choose-a-course-after-class-12",
+        statusCode: 301,
+      },
+      {
+        source: "/resources/study-in-canada-complete-admission-guide",
+        destination: "/resources/how-to-choose-a-university-for-higher-education",
+        statusCode: 301,
+      },
+      {
+        source: "/resources/study-in-germany-courses-eligibility-requirements",
+        destination: "/resources/best-courses-after-btech-for-career-growth",
+        statusCode: 301,
       },
     ];
   },

@@ -8,14 +8,14 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Yuktaro's mission, vision and commitment to transparent course discovery, university comparison and honest admission guidance.",
+    "Yuktaro's mission, vision and commitment to transparent Indian university discovery, college comparison and honest admission guidance.",
   alternates: { canonical: "/about" },
 };
 
 const COMMITMENTS = [
   ["Suitability first", "We recommend programmes matched to eligibility, career goals and budget. Where we hold an institutional partnership, we disclose it openly."],
   ["Verified facts only", "We display eligibility, duration and learning modes clearly, and publish fees, accreditations or rankings only once verified and date-stamped."],
-  ["No false promises", "We never guarantee university admission, student visas, job placements or salary increases."],
+  ["No false promises", "We never guarantee university or college admission, job placements or salary increases."],
   ["Consent & privacy respected", "Every enquiry collects explicit contact consent, tracks only essential details and respects your privacy preferences."],
 ] as const;
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Yuktaro"
         title="Transparent university discovery and guidance you can verify."
-        intro={`${site.name} (${site.tagline}) helps students and working professionals explore courses, compare universities in India and abroad, and navigate admissions with clarity.`}
+        intro={`${site.name} (${site.tagline}) helps students and working professionals explore courses, compare Indian universities and colleges, and navigate admissions with clarity.`}
       />
 
       <section className="wrap grid gap-6 pt-16 md:grid-cols-2">
@@ -33,12 +33,12 @@ export default function AboutPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald">Our Mission</p>
           <h2 className="mt-2 text-2xl font-bold text-navy">Replace guesswork with clear comparisons</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-slate">
-            Choosing a degree or international campus is one of the largest educational and financial commitments a family makes. Our mission is to bring verified facts, eligibility clarity and personalised admission support into one straightforward platform.
+            Choosing an Indian degree, college or university is one of the largest educational and financial commitments a family makes. Our mission is to bring verified facts, eligibility clarity and personalised admission support into one straightforward platform.
           </p>
         </article>
         <article className="rounded-2xl border border-line bg-mist/70 p-7 md:p-9">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald">Our Vision</p>
-          <h2 className="mt-2 text-2xl font-bold text-navy">A trusted education partner across India and abroad</h2>
+          <h2 className="mt-2 text-2xl font-bold text-navy">India&apos;s trusted education discovery platform</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-slate">
             To build a long-term education discovery platform where learners make informed decisions on suitability, and universities meet applicants who genuinely belong in their programmes.
           </p>

@@ -35,18 +35,10 @@ const U = {
   comp: "yamuna-institute-of-computing",
   arts: "periyar-arts-and-science-college",
   exec: "sabarmati-executive-school",
-  uk: "uk-partner-placeholder",
-  canada: "canada-partner-placeholder",
-  aus: "australia-partner-placeholder",
-  germany: "germany-partner-placeholder",
   du: "university-of-delhi",
   ignou: "ignou",
   manipal: "manipal-academy-of-higher-education",
   amityOnline: "amity-university-online",
-  manchester: "university-of-manchester",
-  toronto: "university-of-toronto",
-  melbourne: "university-of-melbourne",
-  tum: "technical-university-of-munich",
 };
 
 const typicalEligibility: Record<Level, string> = {
@@ -55,6 +47,8 @@ const typicalEligibility: Record<Level, string> = {
   Undergraduate: "Class 12 pass from a recognised board, often with subject or minimum-mark requirements.",
   Postgraduate: "A recognised bachelor's degree. Some programmes also ask for an entrance score or work experience.",
   "Executive programme": "A bachelor's degree plus several years of work experience. Exact threshold varies by programme.",
+  Doctoral: "Master's degree or equivalent with qualifying research entrance / NET / GATE per UGC norms.",
+  Professional: "Graduation or working experience depending on the specific executive or vocational certification.",
 };
 
 type Row = [
@@ -71,7 +65,7 @@ type Row = [
 ];
 
 const rows: Row[] = [
-  ["mba-general-management", "MBA in General Management", "Postgraduate", "management", ["On-campus", "Hybrid"], 24, [U.du, U.manipal, U.manchester, U.mgmt, U.exec],
+  ["mba-general-management", "MBA in General Management", "Postgraduate", "management", ["On-campus", "Hybrid"], 24, [U.du, U.manipal, U.mgmt, U.exec],
     "A two-year management degree covering finance, marketing, operations and people management, with electives to specialise.", true,
     "Bachelor's degree in any discipline. Many institutes also consider CAT, XAT, CMAT or GMAT scores."],
   ["executive-mba", "Executive MBA", "Executive programme", "management", ["Hybrid", "Online"], 15, [U.manipal, U.exec, U.mgmt],
@@ -83,10 +77,10 @@ const rows: Row[] = [
     "An undergraduate introduction to business: accounting, economics, marketing and organisational behaviour.", true],
   ["pgdm-marketing", "PGDM in Marketing", "Postgraduate", "management", ["On-campus"], 24, [U.mgmt],
     "A postgraduate diploma focused on brand, consumer behaviour, sales and digital marketing."],
-  ["btech-computer-science", "B.Tech in Computer Science and Engineering", "Undergraduate", "engineering-technology", ["On-campus"], 48, [U.manipal, U.toronto, U.tum, U.tech],
+  ["btech-computer-science", "B.Tech in Computer Science and Engineering", "Undergraduate", "engineering-technology", ["On-campus"], 48, [U.manipal, U.tech],
     "A four-year engineering degree covering programming, algorithms, systems and electives such as AI or cybersecurity.", true,
     "Class 12 with Physics and Mathematics. Admission often depends on JEE Main or a state entrance test."],
-  ["btech-mechanical", "B.Tech in Mechanical Engineering", "Undergraduate", "engineering-technology", ["On-campus"], 48, [U.manipal, U.tum, U.tech, U.state],
+  ["btech-mechanical", "B.Tech in Mechanical Engineering", "Undergraduate", "engineering-technology", ["On-campus"], 48, [U.manipal, U.tech, U.state],
     "Core mechanical engineering: design, thermodynamics, manufacturing and materials.", false,
     "Class 12 with Physics and Mathematics. Entrance requirements vary by institution and state."],
   ["btech-electronics", "B.Tech in Electronics and Communication", "Undergraduate", "engineering-technology", ["On-campus"], 48, [U.manipal, U.tech],
@@ -94,7 +88,7 @@ const rows: Row[] = [
     "Class 12 with Physics and Mathematics. Entrance requirements vary."],
   ["diploma-civil-engineering", "Diploma in Civil Engineering", "Diploma", "engineering-technology", ["On-campus"], 36, [U.state],
     "A three-year technical diploma in construction, surveying and structural basics."],
-  ["mtech-data-science", "M.Tech in Data Science", "Postgraduate", "engineering-technology", ["On-campus", "Hybrid"], 24, [U.manipal, U.tum, U.tech],
+  ["mtech-data-science", "M.Tech in Data Science", "Postgraduate", "engineering-technology", ["On-campus", "Hybrid"], 24, [U.manipal, U.tech],
     "An advanced programme in statistics, machine learning and data engineering.", false,
     "B.E. or B.Tech in a relevant branch. GATE score may be considered."],
   ["bsc-nursing", "B.Sc Nursing", "Undergraduate", "medical-allied-health", ["On-campus"], 48, [U.health],
@@ -140,9 +134,6 @@ const rows: Row[] = [
   ["mca", "MCA (Master of Computer Applications)", "Postgraduate", "it-computer-applications", ["On-campus", "Online", "Hybrid"], 24, [U.amityOnline, U.ignou, U.manipal, U.comp, U.online],
     "Advanced software development, systems and applied computing.", false,
     "Bachelor's degree, typically with mathematics at school or university level."],
-  ["ms-computer-science", "MS in Computer Science", "Postgraduate", "engineering-technology", ["On-campus"], 24, [U.manchester, U.toronto, U.melbourne, U.tum, U.uk, U.canada, U.aus, U.germany],
-    "Graduate research and applied computing coursework tailored for international STEM admissions.", true,
-    "Four-year bachelor's or equivalent recognised degree plus English proficiency score (IELTS/TOEFL where applicable)."],
   ["pg-diploma-cloud", "PG Diploma in Cloud Computing", "Diploma", "it-computer-applications", ["Online", "Hybrid"], 12, [U.comp],
     "A one-year diploma on cloud infrastructure, deployment and security fundamentals.", false,
     "Bachelor's degree. Prior IT exposure helps but is not always required."],
